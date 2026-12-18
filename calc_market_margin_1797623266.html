@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор маржи на рынке</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #333;
+        }
+        #ad-partner-slot {
+            margin-top: 20px;
+            text-align: center;
+        }
+        #ad-partner-slot a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Калькулятор маржи на рынке</h1>
+    <div>
+        <label for="cost">Себестоимость товара:</label>
+        <input type="number" id="cost" placeholder="Введите себестоимость" required>
+    </div>
+    <div>
+        <label for="salePrice">Цена продажи товара:</label>
+        <input type="number" id="salePrice" placeholder="Введите цену продажи" required>
+    </div>
+    <button type="button" id="calcBtn">Рассчитать маржу</button>
+    <div id="result"></div>
+    <div id="ad-partner-slot"><a href="https://example.com">Спонсор этого калькулятора</a></div>
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            const cost = Number(document.getElementById('cost').value);
+            const salePrice = Number(document.getElementById('salePrice').value);
+            const margin = (salePrice - cost) / salePrice * 100;
+            const result = document.getElementById('result');
+            result.textContent = `Маржа на товар составляет: ${margin.toFixed(2)}%`;
+        });
+    </script>
+</body>
+</html>
