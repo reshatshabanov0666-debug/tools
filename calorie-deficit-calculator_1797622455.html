@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор дефицита калорий</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #ad-partner-slot {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор дефицита калорий</h1>
+        <input type="number" id="age" placeholder="Возраст" required>
+        <input type="number" id="weight" placeholder="Вес (кг)" required>
+        <input type="number" id="height" placeholder="Рост (см)" required>
+        <input type="number" id="activity-level" placeholder="Уровень активности (1-5)" required>
+        <button type="button" id="calcBtn">Рассчитать дефицит калорий</button>
+        <div id="result"></div>
+        <div id="ad-partner-slot"></div>
+    </div>
+
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            const age = Number(document.getElementById('age').value);
+            const weight = Number(document.getElementById('weight').value);
+            const height = Number(document.getElementById('height').value);
+            const activityLevel = Number(document.getElementById('activity-level').value);
+
+            let basalMetabolicRate = 0;
+            let totalDailyEnergyExpenditure = 0;
+
+            if (age <= 18) {
+                basalMetabolicRate = 10 * weight + 6.25 * height - 5 * age - 161;
+            } else if (age > 18 && age <= 30) {
+                basalMetabolicRate = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else if (age > 30 && age <= 60) {
+                basalMetabolicRate = 10 * weight + 6.25 * height - 5 * age - 161 + 7 * (60 - age);
+            } else if (age > 60) {
+                basalMetabolicRate = 10 * weight + 6.25 * height - 5 * age - 161 + 7 * (60 - age) - 2 * (age - 60);
+            }
+
+            totalDailyEnergyExpenditure = basalMetabolicRate * (1.2 + 0.1 * (activityLevel - 1));
+            const calorieDeficit = totalDailyEnergyExpenditure - weight * 35;
+
+            document.getElementById('result').textContent = `Дефицит калорий: ${calorieDeficit.toFixed(2)} ккал/сутки`;
+        });
+    </script>
+</body>
+</html>
