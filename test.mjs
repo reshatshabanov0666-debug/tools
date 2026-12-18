@@ -1,4 +1,7 @@
-import {tools,aliases,hold} from './catalog.mjs'
+import {tools as all,aliases,hold} from './catalog.mjs'
+import {mkdirSync} from 'node:fs'
+mkdirSync('work',{recursive:true})
+const tools=all.slice(3)
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
@@ -13,11 +16,11 @@ for(const width of [360,1280]){
  await page.setViewportSize({width,height:850})
  await go('index')
  await fits()
- assert.equal(await page.locator('[data-cat]').count(),tools.length)
+ assert.equal(await page.locator('[data-cat]').count(),all.length)
  await page.locator('nav button').nth(1).click()
- assert.equal(await page.locator('[data-cat]:visible').count(),2)
+ assert.equal(await page.locator('[data-cat]:visible').count(),3)
  if(width===1280)await page.screenshot({path:'work/home.png'})
- for(const [id,,,,,inputs,,fn,expected] of tools){
+ for(const [id,,,,,inputs,,fn,expected] of all){
   await go(id)
   await fits()
   if(width===360&&id==='calc_fuel')await page.screenshot({path:'work/mobile.png'})
@@ -36,6 +39,9 @@ for(const width of [360,1280]){
 }
 for(const [a,b] of Object.entries(aliases)){await go(a);await page.waitForURL('**/'+b+'.html',{timeout:2500})}
 for(const id of hold){await go(id);assert.equal(await page.locator('form').count(),0)}
+assert.equal(all[0][7](100,1,1),null)
+assert.equal(all[1][7](100,0,2),null)
+assert.equal(all[2][7](100,7,8,50)[0],-50)
 assert.equal(tools[0][7](1,0,0,100,0),null)
 assert.equal(tools[0][7](1,0,0,10,0)[0],1.12)
 assert.equal(tools[1][7](0,10),null)
@@ -46,5 +52,5 @@ assert.equal(tools[5][7](0,5,50),null)
 assert.equal(tools[6][7](900,25,2,5),null)
 assert.equal(tools[7][7](1,1,1,5,0,0),null)
 assert.deepEqual(errors,[])
-console.log('PASS: 2 viewports, 8 tools, 8 redirects, 7 paused URLs, boundary inputs')
+console.log('PASS: 2 viewports, 11 tools, 8 redirects, 7 paused URLs, boundary inputs')
 }finally{await browser.close()}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Экономия топлива за месяц онлайн — Счётно</title><meta name="description" content="Сравните два расхода топлива при одинаковой цене литра и пробеге."><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html"><b>±</b> Счётно</a><a href="index.html">Все расчёты ↗</a></header><main><small>Авто</small><h1>Экономия топлива за месяц</h1><p>Сравните два расхода топлива при одинаковой цене литра и пробеге.</p><div class="layout"><form><div class="fields"><label>Пробег за месяц, км<input type="text" inputmode="decimal" required value="1000"></label><label>Первый расход, л/100 км<input type="text" inputmode="decimal" required value="8"></label><label>Второй расход, л/100 км<input type="text" inputmode="decimal" required value="7"></label><label>Цена литра, ₽<input type="text" inputmode="decimal" required value="50"></label></div><button id="calcBtn">Рассчитать</button></form><aside><small>Результат</small><output id="result" aria-live="polite"></output></aside></div><article><h2>Как считаем</h2><p>Разницу расходов умножаем на пробег и делим на 100. Снижение расхода с 8 до 7 л/100 км за 1 000 км сэкономит 10 л, или 500 ₽ при цене 50 ₽ за литр. Отрицательный результат показывает дополнительные расходы. Годовой расчёт предполагает одинаковые условия каждый месяц.</p><small>Расчёт справочный. При открытии показан пример.</small></article><div id="ad-partner-slot"></div><h2>Другие расчёты</h2><div class="grid"><a href="fuel-cost-calculator.html" data-cat="Авто"><div class="rowtop" style="display:flex;justify-content:space-between;align-items:center"><small>Авто</small><b>↗</b></div><h2>Стоимость поездки</h2><p>Рассчитайте бюджет на топливо для всего маршрута и на одного человека.</p></a><a href="calc_fuel.html" data-cat="Авто"><div class="rowtop" style="display:flex;justify-content:space-between;align-items:center"><small>Авто</small><b>↗</b></div><h2>Расход топлива на 100 км</h2><p>Рассчитайте фактический расход по пробегу между двумя полными заправками.</p></a></div><script>(function calculate(formula,labels){
+ const form=document.querySelector('form'),out=document.querySelector('output')
+ function run(event){
+ event?.preventDefault()
+ const values=Array.from(form.querySelectorAll('input'),x=>x.value.trim().replace(',','.'))
+ const result=values.every(v=>/^\d+(\.\d{1,6})?$/.test(v)&&Number(v)<=1e9)?formula(...values.map(Number)):null
+ if(!result||result.some(n=>!Number.isFinite(n)||Math.abs(n)>1e12)){
+ out.textContent='Проверьте поля и условия под формой. Введите неотрицательные числа до миллиарда, не более шести знаков после запятой.';return}
+ out.replaceChildren()
+ result.forEach((v,i)=>{
+ const [name,unit]=labels[i].split(', ')
+ const line=document.createElement('div')
+ line.className=i?'row':''
+ const key=document.createElement('span'),num=document.createElement(i?'b':'strong')
+ key.textContent=name
+ const digits=unit==='₽'?2:3
+ num.textContent=(Math.abs(v)>0&&Math.abs(v)<0.5*10**-digits?v.toExponential(2):v.toLocaleString('ru-RU',{maximumFractionDigits:digits}))+' '+unit
+ line.append(key,num);out.append(line)
+ })
+ if(event)document.dispatchEvent(new CustomEvent('calc_success',{detail:location.pathname}))
+ }
+ form.onsubmit=run
+ form.oninput=()=>out.textContent='Нажмите «Рассчитать», чтобы обновить результат.'
+ run()
+})((a,b,c,d)=>{const v=a*(b-c)/100;return [v*d,v,v*d*12]},["Экономия за месяц, ₽","Разница в объёме, л","Экономия за год, ₽"])</script></main><footer>Все вычисления выполняются в браузере. <a href="index.html">К каталогу</a></footer></body></html>
