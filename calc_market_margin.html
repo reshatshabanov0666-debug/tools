@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор маржи на рынке</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        input, button, #result {
+            margin: 10px 0;
+        }
+        #result {
+            font-size: 1.2em;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        #ad-partner-slot {
+            margin-top: 20px;
+            text-align: center;
+        }
+        #ad-partner-slot > div {
+            background-color: #fff;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        #ad-partner-slot a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        #ad-partner-slot a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор маржи на рынке</h1>
+        <p>Введите стоимость товара и его стоимость продажи.</p>
+        <label for="cost">Стоимость товара:</label>
+        <input type="number" id="cost" step="0.01" required>
+        <label for="sellingPrice">Стоимость продажи:</label>
+        <input type="number" id="sellingPrice" step="0.01" required>
+        <button type="button" id="calcBtn">Рассчитать маржу</button>
+        <div id="result"></div>
+        <div id="ad-partner-slot">
+            <div>
+                <p>Этот калькулятор предоставлен нашей партнерской программой. Поддержите нас и получите дополнительные инструменты для бизнеса!</p>
+                <a href="#">Узнать больше</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            const cost = Number(document.getElementById('cost').value);
+            const sellingPrice = Number(document.getElementById('sellingPrice').value);
+            if (cost <= 0 || sellingPrice <= 0) {
+                document.getElementById('result').innerText = 'Введите положительные значения.';
+            } else {
+                const margin = (sellingPrice - cost) / cost * 100;
+                document.getElementById('result').innerText = `Маржа на рынке: ${margin.toFixed(2)}%`;
+            }
+        });
+    </script>
+</body>
+</html>
