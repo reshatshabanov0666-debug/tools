@@ -24,8 +24,10 @@ attempts[id]=(attempts[id]||0)+1
 writeFileSync(record,JSON.stringify(attempts))
 const {inputs}=JSON.parse(output.response)
 if(!Array.isArray(inputs)||inputs.length!==reference.length||!inputs.every(n=>Number.isSafeInteger(n)&&n>0&&n<=1e7))throw Error('Invalid example inputs')
+const limits={'packaging-cost':[10000,500,500,100],'trip-split':[50000,10000,5000,8],'tile-packs':[1000,30,10]}
+if(limits[id]?.some((max,i)=>inputs[i]>max))throw Error('Example outside expected range')
 const actual=reference(...inputs)
-if(!Number.isFinite(actual)||actual<=0)throw Error('Reference mismatch, held for retry')
+if(!Number.isFinite(actual)||actual<=0||actual>1e9)throw Error('Reference mismatch, held for retry')
 const checked={id,inputs,answer:actual}
 writeFileSync('work/examples/'+id+'.json',JSON.stringify(checked,null,2),{flag:'wx'})
 console.log(checked)

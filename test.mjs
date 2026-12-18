@@ -1,7 +1,8 @@
 import {tools as all,aliases,hold} from './catalog.mjs'
 import {mkdirSync} from 'node:fs'
 mkdirSync('work',{recursive:true})
-const tools=all.slice(3)
+const byId=id=>all.find(t=>t[0]===id)
+const tools=['calc_marketplace_min_price','calc_market_margin','calc_volumetric_shipping_weight','courier-earnings-calculator','fuel-cost-calculator','calc_fuel','calc_equipment_energy_cost','calc_renovation'].map(byId)
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 const {chromium}=createRequire(import.meta.url)('playwright')
@@ -18,7 +19,7 @@ for(const width of [360,1280]){
  await fits()
  assert.equal(await page.locator('[data-cat]').count(),all.length)
  await page.locator('nav button').nth(1).click()
- assert.equal(await page.locator('[data-cat]:visible').count(),3)
+ assert.equal(await page.locator('[data-cat]:visible').count(),all.filter(t=>t[1]===all[0][1]).length)
  if(width===1280)await page.screenshot({path:'work/home.png'})
  for(const [id,,,,,inputs,,fn,expected] of all){
   await go(id)
@@ -39,9 +40,9 @@ for(const width of [360,1280]){
 }
 for(const [a,b] of Object.entries(aliases)){await go(a);await page.waitForURL('**/'+b+'.html',{timeout:2500})}
 for(const id of hold){await go(id);assert.equal(await page.locator('form').count(),0)}
-assert.equal(all[0][7](100,1,1),null)
-assert.equal(all[1][7](100,0,2),null)
-assert.equal(all[2][7](100,7,8,50)[0],-50)
+assert.equal(byId('orders-break-even')[7](100,1,1),null)
+assert.equal(byId('delivery-per-item')[7](100,0,2),null)
+assert.equal(byId('fuel-savings')[7](100,7,8,50)[0],-50)
 assert.equal(tools[0][7](1,0,0,100,0),null)
 assert.equal(tools[0][7](1,0,0,10,0)[0],1.12)
 assert.equal(tools[1][7](0,10),null)
@@ -52,5 +53,5 @@ assert.equal(tools[5][7](0,5,50),null)
 assert.equal(tools[6][7](900,25,2,5),null)
 assert.equal(tools[7][7](1,1,1,5,0,0),null)
 assert.deepEqual(errors,[])
-console.log('PASS: 2 viewports, 11 tools, 8 redirects, 7 paused URLs, boundary inputs')
+console.log('PASS: 2 viewports,',all.length,'tools,',Object.keys(aliases).length,'redirects,',hold.length,'paused URLs, boundary inputs')
 }finally{await browser.close()}

@@ -1,7 +1,7 @@
 import {tools,aliases,hold} from './catalog.mjs'
 import {writeFileSync as save} from 'node:fs'
 import assert from 'node:assert/strict'
-const base=process.env.SITE_URL||''
+const base=process.env.SITE_URL||'https://reshatshabanov0666-debug.github.io/tools/'
 if(base) assert(/^https:\/\/[\w.-]+\/[\w/-]*$/.test(base)&&base.endsWith('/'))
 const page=(id,title,desc,body,hidden=false)=>save(id+'.html',`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — Счётно</title><meta name="description" content="${desc}">${hidden?'<meta name="robots" content="noindex,follow">':base?'<link rel="canonical" href="'+base+(id==='index'?'':id+'.html')+'">':''}<link rel="stylesheet" href="style.css"></head><body><header><a href="index.html"><b>±</b> Счётно</a><a href="index.html">Все расчёты ↗</a></header><main>${body}</main><footer>Все вычисления выполняются в браузере. <a href="index.html">К каталогу</a></footer></body></html>`)
 const cards=list=>'<div class="grid">'+list.map(([id,cat,name,desc])=>`<a href="${id}.html" data-cat="${cat}"><div class="rowtop" style="display:flex;justify-content:space-between;align-items:center"><small>${cat}</small><b>↗</b></div><h2>${name}</h2><p>${desc}</p></a>`).join('')+'</div>'
