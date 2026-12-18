@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор необходимых материалов для ремонта</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #007BFF;
+            color: #fff;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+        #ad-partner-slot {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор необходимых материалов для ремонта</h1>
+        <input type="number" id="area" placeholder="Введите площадь помещения" required>
+        <input type="number" id="cost" placeholder="Введите стоимость одного квадратного метра" required>
+        <button type="button" id="calcBtn">Рассчитать</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            const area = Number(document.getElementById('area').value);
+            const cost = Number(document.getElementById('cost').value);
+            const result = area * cost;
+            document.getElementById('result').innerText = `Общая стоимость материалов: ${result.toFixed(2)} руб.`;
+        });
+    </script>
+    <div id="ad-partner-slot"></div>
+</body>
+</html>
