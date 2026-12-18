@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор дохода курьера</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .container input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        #ad-partner-slot {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор дохода курьера</h1>
+        <input type="number" id="working-hours" placeholder="Введите количество часов работы" />
+        <input type="number" id="packages" placeholder="Введите количество доставленных пакетов" />
+        <input type="number" id="delivery-price" placeholder="Введите стоимость доставки (за пакет)" />
+        <button type="button" id="calcBtn">Рассчитать доход</button>
+        <div id="result"></div>
+        <div id="ad-partner-slot"></div>
+    </div>
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            var workingHours = Number(document.getElementById('working-hours').value);
+            var packages = Number(document.getElementById('packages').value);
+            var deliveryPrice = Number(document.getElementById('delivery-price').value);
+            var earnings = workingHours * 10 + packages * deliveryPrice;
+            document.getElementById('result').innerText = `Доход курьера: ${earnings.toFixed(2)} руб.`;
+        });
+    </script>
+</body>
+</html>
