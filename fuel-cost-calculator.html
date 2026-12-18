@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расчет затрат на топливо</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .calculator-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: #fff;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+        #ad-partner-slot {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Расчет затрат на топливо</h1>
+        <input type="number" id="distance" placeholder="Пробег автомобиля (км)">
+        <input type="number" id="fuelConsumption" placeholder="Расход топлива (л/100км)">
+        <input type="number" id="fuelPrice" placeholder="Цена топлива (руб/л)">
+        <button type="button" id="calcBtn">Рассчитать</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function () {
+            const distance = Number(document.getElementById('distance').value);
+            const fuelConsumption = Number(document.getElementById('fuelConsumption').value);
+            const fuelPrice = Number(document.getElementById('fuelPrice').value);
+            const result = (distance / 100 * fuelConsumption) * fuelPrice;
+            document.getElementById('result').innerText = `Затраты на топливо составят: ${result.toFixed(2)} руб.`;
+        });
+    </script>
+    <div id="ad-partner-slot"></div>
+</body>
+</html>
