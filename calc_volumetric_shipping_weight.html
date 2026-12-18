@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Объёмный вес посылки онлайн — Счётно</title><meta name="description" content="Сравните вес на весах и вес по габаритам упаковки перед отправкой."><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html"><b>±</b> Счётно</a><a href="index.html">Все расчёты ↗</a></header><main><small>Доставка</small><h1>Объёмный вес посылки</h1><p>Сравните вес на весах и вес по габаритам упаковки перед отправкой.</p><div class="layout"><form><div class="fields"><label>Длина, см<input type="text" inputmode="decimal" required value="50"></label><label>Ширина, см<input type="text" inputmode="decimal" required value="40"></label><label>Высота, см<input type="text" inputmode="decimal" required value="30"></label><label>Вес с упаковкой, кг<input type="text" inputmode="decimal" required value="8"></label><label>Делитель перевозчика, см³/кг<input type="text" inputmode="decimal" required value="5000"></label></div><button id="calcBtn">Рассчитать</button></form><aside><small>Результат</small><output id="result" aria-live="polite"></output></aside></div><article><h2>Как считаем</h2><p>Перемножаем три внешних размера коробки и делим на коэффициент из тарифа. Для коробки 50 × 40 × 30 см при делителе 5 000 получается 12 кг. Если перевозчик берёт больший вес, за посылку в 8 кг заплатите как за 12 кг. Округление тарифа не применяется. Размеры и делитель должны быть больше нуля.</p><small>Расчёт справочный. При открытии показан пример.</small></article><div id="ad-partner-slot"></div><h2>Другие расчёты</h2><div class="grid"><a href="courier-earnings-calculator.html" data-cat="Доставка"><div class="rowtop" style="display:flex;justify-content:space-between;align-items:center"><small>Доставка</small><b>↗</b></div><h2>Заработок курьера за смену</h2><p>Посчитайте остаток после комиссии, проезда и других расходов за рабочий день.</p></a><a href="calc_marketplace_min_price.html" data-cat="Продажи"><div class="rowtop" style="display:flex;justify-content:space-between;align-items:center"><small>Продажи</small><b>↗</b></div><h2>Минимальная цена на маркетплейсе</h2><p>Сколько запросить за товар, чтобы покрыть расходы и получить нужную прибыль?</p></a></div><script>(function calculate(formula,labels){
+ const form=document.querySelector('form'),out=document.querySelector('output')
+ function run(event){
+ event?.preventDefault()
+ const values=Array.from(form.querySelectorAll('input'),x=>x.value.trim().replace(',','.'))
+ const result=values.every(v=>/^\d+(\.\d{1,6})?$/.test(v)&&Number(v)<=1e9)?formula(...values.map(Number)):null
+ if(!result||result.some(n=>!Number.isFinite(n)||Math.abs(n)>1e12)){
+ out.textContent='Проверьте поля и условия под формой. Введите неотрицательные числа до миллиарда, не более шести знаков после запятой.';return}
+ out.replaceChildren()
+ result.forEach((v,i)=>{
+ const [name,unit]=labels[i].split(', ')
+ const line=document.createElement('div')
+ line.className=i?'row':''
+ const key=document.createElement('span'),num=document.createElement(i?'b':'strong')
+ key.textContent=name
+ const digits=unit==='₽'?2:3
+ num.textContent=(Math.abs(v)>0&&Math.abs(v)<0.5*10**-digits?v.toExponential(2):v.toLocaleString('ru-RU',{maximumFractionDigits:digits}))+' '+unit
+ line.append(key,num);out.append(line)
+ })
+ if(event)document.dispatchEvent(new CustomEvent('calc_success',{detail:location.pathname}))
+ }
+ form.onsubmit=run
+ form.oninput=()=>out.textContent='Нажмите «Рассчитать», чтобы обновить результат.'
+ run()
+})((a,b,c,d,k)=>a*b*c*k?[Math.max(a*b*c/k,d),a*b*c/k]:null,["Вес к оплате, кг","Объёмный вес, кг"])</script></main><footer>Все вычисления выполняются в браузере. <a href="index.html">К каталогу</a></footer></body></html>

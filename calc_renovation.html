@@ -1,63 +1,25 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор необходимых материалов для ремонта</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-        }
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        input, button {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-        button {
-            background: #007BFF;
-            color: #fff;
-            cursor: pointer;
-        }
-        #result {
-            margin-top: 20px;
-            font-size: 1.2em;
-        }
-        #ad-partner-slot {
-            margin-top: 20px;
-            text-align: center;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Калькулятор необходимых материалов для ремонта</h1>
-        <input type="number" id="area" placeholder="Введите площадь помещения" required>
-        <input type="number" id="cost" placeholder="Введите стоимость одного квадратного метра" required>
-        <button type="button" id="calcBtn">Рассчитать</button>
-        <div id="result"></div>
-    </div>
-    <script>
-        document.getElementById('calcBtn').addEventListener('click', function() {
-            const area = Number(document.getElementById('area').value);
-            const cost = Number(document.getElementById('cost').value);
-            const result = area * cost;
-            document.getElementById('result').innerText = `Общая стоимость материалов: ${result.toFixed(2)} руб.`;
-        });
-    </script>
-    <div id="ad-partner-slot"></div>
-</body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Площадь стен и стоимость отделки онлайн — Счётно</title><meta name="description" content="Вычтите окна и двери и добавьте запас материала для прямоугольной комнаты."><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html"><b>±</b> Счётно</a><a href="index.html">Все расчёты ↗</a></header><main><small>Дом</small><h1>Площадь стен и стоимость отделки</h1><p>Вычтите окна и двери и добавьте запас материала для прямоугольной комнаты.</p><div class="layout"><form><div class="fields"><label>Длина комнаты, м<input type="text" inputmode="decimal" required value="5"></label><label>Ширина, м<input type="text" inputmode="decimal" required value="3"></label><label>Высота, м<input type="text" inputmode="decimal" required value="2.5"></label><label>Площадь проёмов, м²<input type="text" inputmode="decimal" required value="4"></label><label>Запас, %<input type="text" inputmode="decimal" required value="10"></label><label>Цена за м², ₽<input type="text" inputmode="decimal" required value="500"></label></div><button id="calcBtn">Рассчитать</button></form><aside><small>Результат</small><output id="result" aria-live="polite"></output></aside></div><article><h2>Как считаем</h2><p>Умножаем периметр на высоту и вычитаем проёмы. В комнате 5 × 3 м при высоте 2,5 м и проёмах 4 м² останется 36 м². С запасом 10% понадобится 39,6 м² без округления до целых упаковок. Все размеры и итоговая площадь должны быть положительными.</p><small>Расчёт справочный. При открытии показан пример.</small></article><div id="ad-partner-slot"></div><h2>Другие расчёты</h2><div class="grid"><a href="calc_equipment_energy_cost.html" data-cat="Дом"><div class="rowtop" style="display:flex;justify-content:space-between;align-items:center"><small>Дом</small><b>↗</b></div><h2>Расход электроэнергии</h2><p>Узнайте, во сколько обходится работа прибора за выбранный период.</p></a><a href="calc_marketplace_min_price.html" data-cat="Продажи"><div class="rowtop" style="display:flex;justify-content:space-between;align-items:center"><small>Продажи</small><b>↗</b></div><h2>Минимальная цена на маркетплейсе</h2><p>Сколько запросить за товар, чтобы покрыть расходы и получить нужную прибыль?</p></a></div><script>(function calculate(formula,labels){
+ const form=document.querySelector('form'),out=document.querySelector('output')
+ function run(event){
+ event?.preventDefault()
+ const values=Array.from(form.querySelectorAll('input'),x=>x.value.trim().replace(',','.'))
+ const result=values.every(v=>/^\d+(\.\d{1,6})?$/.test(v)&&Number(v)<=1e9)?formula(...values.map(Number)):null
+ if(!result||result.some(n=>!Number.isFinite(n)||Math.abs(n)>1e12)){
+ out.textContent='Проверьте поля и условия под формой. Введите неотрицательные числа до миллиарда, не более шести знаков после запятой.';return}
+ out.replaceChildren()
+ result.forEach((v,i)=>{
+ const [name,unit]=labels[i].split(', ')
+ const line=document.createElement('div')
+ line.className=i?'row':''
+ const key=document.createElement('span'),num=document.createElement(i?'b':'strong')
+ key.textContent=name
+ const digits=unit==='₽'?2:3
+ num.textContent=(Math.abs(v)>0&&Math.abs(v)<0.5*10**-digits?v.toExponential(2):v.toLocaleString('ru-RU',{maximumFractionDigits:digits}))+' '+unit
+ line.append(key,num);out.append(line)
+ })
+ if(event)document.dispatchEvent(new CustomEvent('calc_success',{detail:location.pathname}))
+ }
+ form.onsubmit=run
+ form.oninput=()=>out.textContent='Нажмите «Рассчитать», чтобы обновить результат.'
+ run()
+})((a,b,c,d,e,f)=>{const s=2*(a+b)*c-d;if(!a||!b||!c||s<=0)return null;const x=s*(1+e/100);return [x*f,s,x]},["Стоимость, ₽","Площадь стен, м²","С запасом, м²"])</script></main><footer>Все вычисления выполняются в браузере. <a href="index.html">К каталогу</a></footer></body></html>

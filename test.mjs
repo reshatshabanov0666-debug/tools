@@ -1,0 +1,50 @@
+import {tools,aliases,hold} from './catalog.mjs'
+import assert from 'node:assert/strict'
+import {createRequire} from 'node:module'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const browser=await chromium.launch(process.platform==='win32'?{channel:'msedge'}:{})
+const page=await browser.newPage()
+const errors=[]
+page.on('pageerror',e=>errors.push(e.message))
+const go=id=>page.goto(new URL(id+'.html',import.meta.url).href)
+const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url())
+try{
+for(const width of [360,1280]){
+ await page.setViewportSize({width,height:850})
+ await go('index')
+ await fits()
+ assert.equal(await page.locator('[data-cat]').count(),tools.length)
+ await page.locator('nav button').nth(1).click()
+ assert.equal(await page.locator('[data-cat]:visible').count(),2)
+ if(width===1280)await page.screenshot({path:'work/home.png'})
+ for(const [id,,,,,inputs,,fn,expected] of tools){
+  await go(id)
+  await fits()
+  if(width===360&&id==='calc_fuel')await page.screenshot({path:'work/mobile.png'})
+  const input=page.locator('input').first()
+  const number=async()=>Number((await page.locator('strong').innerText()).split(' ')[0].replace(/[\u00a0\u202f]/g,'').replace(',','.'))
+  assert(Math.abs(await number()-expected[0])<0.006,id)
+  for(const bad of ['-1','Infinity',' ']){
+   await input.fill(bad)
+   await page.locator('button').click()
+   assert.equal(await page.locator('strong').count(),0,id)
+  }
+  await input.fill('12,5')
+  await input.press('Enter')
+  assert(Math.abs(await number()-fn(12.5,...inputs.slice(1))[0])<0.006,id)
+ }
+}
+for(const [a,b] of Object.entries(aliases)){await go(a);await page.waitForURL('**/'+b+'.html',{timeout:2500})}
+for(const id of hold){await go(id);assert.equal(await page.locator('form').count(),0)}
+assert.equal(tools[0][7](1,0,0,100,0),null)
+assert.equal(tools[0][7](1,0,0,10,0)[0],1.12)
+assert.equal(tools[1][7](0,10),null)
+assert.equal(tools[2][7](10,10,10,8,5000)[0],8)
+assert.equal(tools[3][7](100,0,10,10,0),null)
+assert.equal(tools[4][7](100,8,55,0),null)
+assert.equal(tools[5][7](0,5,50),null)
+assert.equal(tools[6][7](900,25,2,5),null)
+assert.equal(tools[7][7](1,1,1,5,0,0),null)
+assert.deepEqual(errors,[])
+console.log('PASS: 2 viewports, 8 tools, 8 redirects, 7 paused URLs, boundary inputs')
+}finally{await browser.close()}
