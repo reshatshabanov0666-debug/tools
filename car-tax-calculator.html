@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор налога на автомобиль</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #007BFF;
+        }
+        #ad-partner-slot {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Калькулятор налога на автомобиль</h1>
+        <input type="number" id="carPrice" placeholder="Введите стоимость автомобиля" required>
+        <input type="number" id="age" placeholder="Введите возраст автомобиля (лет)" required>
+        <input type="number" id="regionTax" placeholder="Введите региональную ставку налога (%)" required>
+        <button type="button" id="calcBtn">Рассчитать налог</button>
+        <div id="result"></div>
+        <div id="ad-partner-slot"></div>
+    </div>
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function () {
+            const carPrice = Number(document.getElementById('carPrice').value);
+            const age = Number(document.getElementById('age').value);
+            const regionTax = Number(document.getElementById('regionTax').value);
+            const result = (carPrice * (regionTax / 100) * (1 - 0.005 * age)).toFixed(2);
+            document.getElementById('result').innerText = `Сумма налога: ${result} руб.`;
+        });
+    </script>
+</body>
+</html>
