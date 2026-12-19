@@ -14,15 +14,21 @@ assert(!render(tg).includes('lava.top'))
 assert(render(choose('telegram',queue,at(29))).includes('490 ₽'))
 assert.throws(()=>validate([...queue,{...tg,day:'2026-12-25',id:'over'}]))
 assert.throws(()=>validate([{...tg,text:tg.text+' https://example.org'}]))
+assert.throws(()=>validate([{...tg,text:tg.text+' example.org'}]))
+assert.throws(()=>validate([{...tg,pro:'false'}]))
+assert.throws(()=>validate([{...tg,page:undefined}]))
 assert.throws(()=>validate([{...article,reviewed:false}]))
 assert.throws(()=>validate([{...tg,page:'../../token'}]))
 let calls=0,log,halt=false
 const io={
  now:()=>at(24),paused:async()=>halt,gh:async()=>log,
- put:async(key,data,sha)=>{assert.equal(sha,log?.sha);log={sha:'receipt',data}},
+ put:async(key,data,sha)=>{assert.equal(sha,log?.sha);return log={sha:'receipt',data}},
  live:async()=>{},post:async()=>{calls++;throw Error('timeout')},confirm:async()=>{},
  remoteArticle:async()=>null
 }
+await deliver(tg,{...io,now:()=>at(24,'10:59:59')})
+await deliver(tg,{...io,now:()=>at(24,'11:01:00')})
+assert.equal(log,undefined)
 halt=true
 await deliver(tg,io)
 assert.equal(log,undefined)

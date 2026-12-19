@@ -19,9 +19,11 @@ export function monday(day){
  return d.toISOString().slice(0,10)
 }
 export function validate(items){
+ ensure(Array.isArray(items)&&items.length>0)
+ const clean=s=>typeof s==='string'&&!/(?:[a-zа-яё0-9_-]+\.)+[a-zа-яё]{2,}|[a-z]+:|www\.|@|[<>]|[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/iu.test(s)
  const ids=new Set(),texts=new Set(),dates=new Set(),weeks=new Map()
  for(const i of items){
-  ensure(i.reviewed===true&&/^[a-z][a-z0-9-]{1,60}$/.test(i.id)&&!ids.has(i.id))
+  ensure(i.reviewed===true&&typeof i.id==='string'&&/^[a-z][a-z0-9-]{1,60}$/.test(i.id)&&!ids.has(i.id))
   ids.add(i.id)
   ensure(/^\d{4}-\d\d-\d\d$/.test(i.day)&&moscow(Date.parse(i.day))===i.day)
   ensure(['telegram','telegraph'].includes(i.kind))
@@ -33,15 +35,16 @@ export function validate(items){
    ensure(weeks.get(week)<=2,'weekly limit')
    if(i.native){ensure(['2026-12-20','2026-12-22'].includes(i.day));continue}
    ensure([2,4].includes(new Date(i.day).getUTCDay()))
-   ensure(typeof i.text==='string'&&i.text.length>=100&&i.text.length<2000&&!/(https?:|www\.|@|[<>])/i.test(i.text))
+   ensure(clean(i.text)&&i.text.length>=100&&i.text.length<2000)
+   ensure(i.pro===undefined||typeof i.pro==='boolean')
    ensure(!texts.has(i.text));texts.add(i.text)
   }else{
    ensure(!i.native&&!i.pro)
    ensure(Array.isArray(i.parts)&&i.parts.length>=3&&i.parts.length<=22)
-   for(const s of [i.title,...i.parts,i.cta])ensure(typeof s==='string'&&s.trim()&&s.length<1500&&!/(https?:|www\.|@|[<>])/i.test(s))
+   for(const s of [i.title,...i.parts,i.cta])ensure(clean(s)&&s.trim()&&s.length<1500)
    ensure(i.title.length<=200&&!texts.has(i.title));texts.add(i.title)
   }
-  ensure(/^[a-z0-9_-]{3,70}$/.test(i.page))
+  ensure(typeof i.page==='string'&&/^[a-z0-9_-]{3,70}$/.test(i.page))
  }
 }
 export function choose(kind,items,ms){
@@ -64,8 +67,8 @@ async function request(url,opts={}){
 async function service(kind,method,data={}){
  const tg=kind==='telegram'
  const url=tg?'https://api.telegram.org/bot'+env.TELEGRAM_KEY+'/'+method:'https://api.telegra.ph/'+method
- const body=tg?data:{...data,access_token:env.TELEGRAPH_KEY}
- const res=await request(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const body=tg?JSON.stringify(data):new URLSearchParams([...Object.entries(data).map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v):String(v)]),['access_token',env.TELEGRAPH_KEY]])
+ const res=await request(url,{method:'POST',headers:tg?{'Content-Type':'application/json'}:{},body})
  const reply=await res.json()
  ensure(res.ok&&reply.ok,'destination rejected')
  return reply.result
@@ -76,10 +79,12 @@ async function identity(kind){
   ensure(info.author_url===channelUrl&&info.author_name==='Счётно')
  }else{
   const me=await service(kind,'getMe')
-  ensure(me.is_bot)
+  ensure(me.is_bot&&me.username==='schetno_sellers_pub_bot')
   const member=await service(kind,'getChatMember',{chat_id:channel,user_id:me.id})
   ensure(member.status==='administrator'&&member.can_post_messages===true)
-  for(const perm of ['can_delete_messages','can_promote_members','can_edit_messages','can_change_info','can_restrict_members','can_invite_users','can_manage_video_chats','can_post_stories','can_edit_stories','can_delete_stories','can_manage_direct_messages'])ensure(!member[perm],'unexpected channel rights')
+  for(const [perm,allowed] of Object.entries(member)){
+   if(perm.startsWith('can_')&&allowed)ensure(['can_manage_chat','can_post_messages','can_be_edited'].includes(perm),'unexpected channel rights')
+  }
  }
  console.log(kind,'verified')
 }
@@ -93,7 +98,8 @@ async function gh(path,method='GET',body){
  return method==='GET'?{sha:j.sha,data:JSON.parse(Buffer.from(j.content,'base64').toString('utf8'))}:j
 }
 async function put(path,data,sha){
- await gh(path,'PUT',{branch,sha,message:'Счётно · '+path+' · '+data.status,content:Buffer.from(JSON.stringify(data,null,2)+'\n').toString('base64')})
+ const saved=await gh(path,'PUT',{branch,sha,message:'Счётно · '+path+' · '+data.status,content:Buffer.from(JSON.stringify(data,null,2)+'\n').toString('base64')})
+ return {sha:saved.content.sha,data}
 }
 async function paused(){
  const flag=await gh('pause.json')
@@ -129,6 +135,8 @@ async function live(i){
 }
 const real={gh,put,post,live,confirm,paused,remoteArticle,now:Date.now}
 export async function deliver(i,io=real){
+ const inSlot=()=>choose(i.kind,[i],io.now())===i&&(i.kind!=='telegram'||io.now()>=Date.parse(i.day+'T11:00:00+03:00'))
+ if(!inSlot())return
  const path=i.kind+'-'+i.day+'.json'
  if(await io.paused())return
  let old=await io.gh(path)
@@ -139,12 +147,11 @@ export async function deliver(i,io=real){
   ensure(!old,'prior attempt requires review')
   await io.live(i)
   if(await io.paused())return
-  if(!choose(i.kind,[i],io.now()))return
-  await io.put(path,{id:i.id,status:'pending',at:new Date(io.now()).toISOString()})
-  old=await io.gh(path)
-  ensure(old?.data.status==='pending'&&old.data.id===i.id)
+  if(!inSlot())return
+  old=await io.put(path,{id:i.id,status:'pending',at:new Date(io.now()).toISOString()})
+  ensure(old?.sha&&old.data.status==='pending'&&old.data.id===i.id)
   if(await io.paused())return
-  if(!choose(i.kind,[i],io.now()))return
+  if(!inSlot())return
   result=await io.post(i)
  }
  await io.confirm(i,result)
