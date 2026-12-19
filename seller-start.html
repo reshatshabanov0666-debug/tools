@@ -1,0 +1,110 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Проверка цен · Счётно Старт</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#123c33;font:16px/1.5 system-ui;margin:0 auto;padding:28px 3%;max-width:1650px}header,.actions,.options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #c2cdc3;padding-bottom:16px}header b{font-size:21px;letter-spacing:-1px}header em{padding:4px 9px;background:#cbf590;font:600 14px system-ui;border-radius:6px}h1{font-size:clamp(29px,3vw,49px);margin:28px 0 5px;line-height:1.14;letter-spacing:-.05em}p{max-width:88ch;color:#445e56;margin:8px 0 20px}section{background:#113e34;display:grid;grid-template-columns:1.5fr 1.5fr 1fr 1fr;gap:20px;padding:24px;border-radius:18px;color:#d1e6db}strong{display:block;color:white;font-size:clamp(21px,2vw,32px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}section div:first-child strong{color:#baf57b}button,.file,input,textarea{font:inherit;padding:10px 14px;border:1px solid #c0d1c8;border-radius:9px;background:white;color:#16473b}button,.file,summary{font-weight:600;cursor:pointer}button:disabled{opacity:.45}button:hover,.file:hover{background:#dbfabe}button#add{background:#1a5447;color:white}.actions,.options{justify-content:start;margin:21px 0}.options input{width:106px;margin-left:5px}.file{position:relative;overflow:hidden}.file input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%}.file:focus-within{outline:2px solid teal}details,.sheet{background:white;border:1px solid #d4ded5;border-radius:16px}details{padding:15px;margin-bottom:15px}textarea{width:100%;height:100px}.sheet{overflow:auto}table{border-collapse:collapse;min-width:1160px;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:12px 6px;border-bottom:1px solid #dee8df}th{font-size:13px;background:#e1ebdf}td:first-child,th:first-child{text-align:left;padding-left:15px}td input{width:100%;min-width:74px;padding:9px 5px;text-align:right;color:#134c96;background:#f5f9ff}td:first-child input{text-align:left;min-width:112px}td:nth-child(n+8){font-weight:600;white-space:nowrap;min-width:103px}td:last-child{min-width:0}td button{padding:3px 9px}tr.bad{background:#fff1e4;color:#923915}#notice{font-weight:600}small{font-size:14px}
+@media(max-width:750px){section{grid-template-columns:1fr 1fr;font-size:14px;padding:17px;gap:14px}.options{font-size:14px}body{padding:15px 4%}header{font-size:13px}th:first-child,td:first-child{position:sticky;left:0;background:#ecf4ee}}
+@page{size:landscape;margin:10mm}@media print{body{padding:0;font-size:10pt;background:white}.sheet{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:4px!important;min-width:0!important;font-size:8pt}td input{min-width:0!important;padding:0;border:0;font-size:8pt}details,.actions,td:last-child,th:last-child,.intro{display:none}section,section strong,section div:first-child strong{background:white;color:black}section{border:1px solid #aaa;padding:12px}tr{break-inside:avoid}}
+</style></head><body>
+<header><b>± Счётно <em>@VERSION</em></b><span>До 3 позиций · Работает без интернета</span></header>
+<h1>Стоит ли участвовать в акции?</h1>
+<p class="intro">Подставьте свои цены вместо двух примеров. Меняйте скидку и смотрите, какие товары сохранят нужную прибыль. Данные остаются в браузере до закрытия страницы.</p>
+<div class="options"><label>Скидка продавца, % <input id="disc" value="10" inputmode="decimal"></label><label>Цель с продажи, ₽ <input id="goal" value="200" inputmode="decimal"></label></div>
+<section><div>Остаток за партию<strong id="net"></strong></div><div>Выручка<strong id="rev"></strong></div><div>Выкупы, шт.<strong id="quantity"></strong></div><div>Ниже цели<strong id="low"></strong></div></section>
+<div class="actions"><button id="add">+ Товар</button><button id="print">Печать / PDF</button></div>
+<div class="sheet"><table><thead><tr><th>Артикул</th><th>Цена, ₽</th><th>Закупка, ₽</th><th>Логистика и прочее, ₽</th><th>Комиссия, %</th><th>Реклама, ₽</th><th>Выкупы, шт.</th><th>Цена акции</th><th>Остаток / шт.</th><th>Мин. цена</th><th>За партию</th><th></th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="notice" role="status"></p>
+<details open><summary>Как проверить результат</summary><p>Цена — до скидки. Укажите затраты на единицу, включая доставку, упаковку, резерв возвратов и другие расходы. Введите свои ставки из кабинета продавца. Суммы и проценты допускают две цифры после запятой. Комиссия меньше 100%, скидка до 100%, выкупы — положительное целое число.</p>
+<p>Из цены акции вычитаем комиссию и указанные затраты. Для первой строки 1 500 ₽ с учётом скидки 10% дают 1 350 ₽. Вычитаем 270 ₽ комиссии и 800 ₽ расходов. Остаётся 280 ₽ за штуку. За 10 выкупов получаем 2 800 ₽.</p>
+<p>Минимальная цена после скидки равна сумме затрат и цели, делённой на долю цены после комиссии, с округлением вверх до копейки. В примере это 1 250 ₽. Фактическая комиссия в таблице округляется до копейки за штуку. Неуказанные налоги, постоянные расходы и особенности тарифов площадки в остаток не входят.</p></details>
+<script>(function app(limit,unit){
+ const $=x=>document.getElementById(x)
+ const rub=x=>(x/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽'
+ const headings=['Артикул','Цена, ₽','Закупка, ₽','Логистика и прочее, ₽','Комиссия, %','Реклама, ₽','Выкупы, шт.']
+ function draw(rows){
+  $('body').replaceChildren()
+  for(const data of rows)add(data)
+  recalc()
+ }
+ function add(data){
+  const tr=$('body').insertRow()
+  headings.forEach((h,i)=>{
+   const e=document.createElement('input')
+   e.setAttribute('aria-label',h)
+   if(i)e.inputMode='decimal'
+   e.value=data?.[i]??''
+   tr.insertCell().append(e)
+  })
+  for(let i=0;i<4;i++)tr.insertCell()
+  const x=document.createElement('button')
+  x.type='button';x.textContent='×';x.title='Убрать строку'
+  x.onclick=()=>{tr.remove();recalc()}
+  tr.insertCell().append(x)
+ }
+ const rows=()=>Array.from($('body').rows,tr=>Array.from(tr.querySelectorAll('input'),e=>e.value.trim()))
+ function recalc(){
+  let qty=0,rev=0,net=0,bad=0,below=0,used=0
+  rows().forEach((data,i)=>{
+   const tr=$('body').rows[i]
+   const v=unit(data,$('disc').value,$('goal').value)
+   tr.className=''
+   const blank=data.every(x=>x==='')
+   if(!v&&!blank){bad++;tr.className='bad'}
+   if(v){
+    used++;qty+=v.units;rev+=v.turnover;net+=v.total
+    if(v.delta<0){below++;tr.className='bad'}
+   }
+   const labels=v?[v.sale,v.left,v.floor,v.total].map(rub):[blank?'—':'Проверить','—','—','—']
+   labels.forEach((text,j)=>tr.cells[j+7].textContent=text)
+  })
+  const overflow=![qty,rev,net].every(Number.isSafeInteger)
+  const ok=used&&!bad&&!overflow
+  $('net').textContent=ok?rub(net):'—'
+  $('rev').textContent=ok?rub(rev):'—'
+  $('quantity').textContent=ok?qty:'—'
+  $('low').textContent=ok?below+' из '+used:'—'
+  $('notice').textContent=overflow?'Уменьшите объём партии для точного расчёта.':bad?'Проверьте строки и условия скидки. Число строк с ошибками — '+bad+'. Итоги скрыты.':!used?'Добавьте товары, чтобы увидеть итог.':below?'Строки ниже цели выделены. Сравните цену акции с минимальной ценой.':'Все товары достигают заданной цели.'
+  $('add').disabled=$('body').rows.length>=limit
+  $('print').disabled=!ok
+ }
+ $('add').onclick=()=>{add();recalc()}
+ $('body').oninput=$('disc').oninput=$('goal').oninput=recalc
+ $('print').onclick=()=>window.print()
+ if($('paste')){
+  $('import').onclick=()=>{
+   const batch=$('paste').value.trimEnd().split(/\r?\n/).map(r=>r.split('\t').map(x=>x.trim()))
+   if(batch.length>limit||batch.some(row=>row.length!==7||!unit(row,$('disc').value,$('goal').value))){
+    $('importStatus').textContent='Проверьте семь колонок, числа и лимит строк. Текущая таблица сохранена.';return
+   }
+   if(rows().some(r=>r.some(Boolean))&&!confirm('Заменить текущие строки импортом?'))return
+   draw(batch);$('importStatus').textContent='Загружено строк — '+batch.length;$('paste').value=''
+  }
+  $('save').onclick=()=>{
+   const blob=new Blob([JSON.stringify({version:1,discount:$('disc').value,goal:$('goal').value,items:rows()})],{type:'application/json'})
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='prices.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  }
+  $('restore').onchange=async e=>{
+   try{
+    const file=e.target.files[0]
+    if(!file||file.size>300000)throw Error()
+    const data=JSON.parse(await file.text())
+    const field=x=>typeof x==='string'&&x.length<=100
+    if(data.version!==1||![data.goal,data.discount].every(field)||!Array.isArray(data.items)||data.items.length>limit||!data.items.every(row=>Array.isArray(row)&&row.length===7&&row.every(field)))throw Error()
+    if(!confirm('Заменить текущий расчёт сохранённой версией?'))return
+    $('disc').value=data.discount;$('goal').value=data.goal;draw(data.items)
+    $('notice').textContent+=' Файл загружен.'
+   }catch{$('notice').textContent='Не удалось загрузить расчёт. Нужен файл JSON, сохранённый здесь.'}
+   finally{e.target.value=''}
+  }
+ }
+ draw([['Модель 01','1500','600','150','20','50','10'],['Модель 02','990','450','125','18','75','8']])
+})(3,function unit([name,price,cost,ship,commission,ads,units],discount,goal){
+ const valid=(x,d)=>typeof x==='string'&&new RegExp('^\\d{1,8}(?:[.,]\\d{1,'+d+'})?$').test(x.trim())
+ const n=x=>Math.round(Number(x.replace(',','.'))*100)
+ if(!name?.trim()||name.length>75||![price,cost,ship,commission,ads,discount,goal].every(x=>valid(x,2))||!/^\d{1,6}$/.test(units)||+units<1||!n(price)||n(commission)>=10000||n(discount)>10000)return null
+ const cash=n(cost)+n(ship)+n(ads),keep=10000-n(commission)
+ const sale=Math.round(n(price)*(10000-n(discount))/10000)
+ const fee=Math.round(sale*n(commission)/10000)
+ const left=sale-fee-cash
+ const floor=Math.ceil((cash+n(goal))*10000/keep)
+ return {sale,left,floor,units:+units,turnover:sale*units,total:left*units,delta:left-n(goal),fee}
+})</script></body></html>
