@@ -1,0 +1,104 @@
+[
+  {
+    "day": "2026-12-19",
+    "sources": 4,
+    "failures": 0,
+    "ideas": [
+      {
+        "id": "mp-11a7c75ed102eb2d",
+        "title": "как рассчитать логистику на вб фбс",
+        "score": 25
+      },
+      {
+        "id": "mp-73eda1967b6cb8db",
+        "title": "как рассчитать логистику на озон",
+        "score": 24
+      },
+      {
+        "id": "mp-aa4777e184b2c107",
+        "title": "как рассчитать логистику на вб с учетом процента выкупа",
+        "score": 23
+      },
+      {
+        "id": "mp-3fcb7bb599b2e75a",
+        "title": "калькулятор вб селлер",
+        "score": 22
+      },
+      {
+        "id": "mp-efb53ae15a815300",
+        "title": "как рассчитать логистику на вб фбо",
+        "score": 22
+      },
+      {
+        "id": "mp-a72c3e9dcae22795",
+        "title": "как правильно рассчитать логистику на вб",
+        "score": 21
+      },
+      {
+        "id": "mp-4ae7699327ef833e",
+        "title": "как рассчитать обратную логистику на вб",
+        "score": 20
+      },
+      {
+        "id": "mp-678f3803f748d93f",
+        "title": "стоимость хранения на складе озон",
+        "score": 20
+      },
+      {
+        "id": "mp-cd39c9ad1fa07917",
+        "title": "калькулятор вб для продавцов",
+        "score": 20
+      },
+      {
+        "id": "mp-f5a2e66e7ec9b907",
+        "title": "как рассчитать бюджет на рекламу вайлдберриз",
+        "score": 20
+      },
+      {
+        "id": "mp-01454ad5e37e025d",
+        "title": "как рассчитать логистику товара на вб",
+        "score": 19
+      },
+      {
+        "id": "mp-4b2a721542a25cd8",
+        "title": "стоимость хранения на складе озон fbo",
+        "score": 19
+      }
+    ],
+    "totals": {
+      "views": null,
+      "calculations": null,
+      "m5-price-open": null,
+      "m5-price-calc": null,
+      "m5-price-demo": null,
+      "m5-orders-open": null,
+      "m5-orders-calc": null,
+      "m5-orders-demo": null,
+      "m5-ads-open": null,
+      "m5-ads-calc": null,
+      "m5-ads-demo": null,
+      "m5-storage-open": null,
+      "m5-storage-calc": null,
+      "m5-storage-demo": null,
+      "m5-returns-open": null,
+      "m5-returns-calc": null,
+      "m5-returns-demo": null,
+      "m5-margin-open": null,
+      "m5-margin-calc": null,
+      "m5-margin-demo": null,
+      "m5-discount-open": null,
+      "m5-discount-calc": null,
+      "m5-discount-demo": null,
+      "src5-search-open": null,
+      "src5-search-calc": null,
+      "src5-search-demo": null,
+      "src5-telegram-open": null,
+      "src5-telegram-calc": null,
+      "src5-telegram-demo": null,
+      "src5-telegraph-open": null,
+      "src5-telegraph-calc": null,
+      "src5-telegraph-demo": null
+    },
+    "unavailable": []
+  }
+]
