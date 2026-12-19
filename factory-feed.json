@@ -1,0 +1,223 @@
+{
+  "main": "f226c4ba7e1741d7a0edcb30cae0c5bf4d97f212",
+  "verified": [
+    {
+      "id": "paint-litres",
+      "inputs": [
+        30,
+        3,
+        15
+      ],
+      "answer": 6,
+      "description": "Расход краски в литрах. Площадь м², число слоёв, покрытие м² на литр",
+      "score": 55
+    },
+    {
+      "id": "discount-price",
+      "inputs": [
+        75000,
+        10
+      ],
+      "answer": 67500,
+      "description": "Цена после скидки в рублях. Цена, скидка в процентах",
+      "score": 48
+    },
+    {
+      "id": "cylinder-litres",
+      "inputs": [
+        8,
+        12
+      ],
+      "answer": 2.412743157956961,
+      "description": "Объём цилиндра в литрах. Радиус и высота в см",
+      "score": 9
+    },
+    {
+      "id": "percent-of",
+      "inputs": [
+        5000,
+        10
+      ],
+      "answer": 500,
+      "description": "Процент от числа. Число, процент",
+      "score": 7
+    },
+    {
+      "id": "circle-area",
+      "inputs": [
+        500
+      ],
+      "answer": 785398.1633974483,
+      "description": "Площадь круга в см². Радиус в см",
+      "score": 7
+    },
+    {
+      "id": "triangle-area",
+      "inputs": [
+        8,
+        6
+      ],
+      "answer": 24,
+      "description": "Площадь треугольника в см². Основание и высота к нему в см",
+      "score": 6
+    },
+    {
+      "id": "packaging-cost",
+      "inputs": [
+        1000,
+        300,
+        200,
+        50
+      ],
+      "answer": 550000,
+      "description": "Стоимость упаковки партии. Количество товаров, цена коробки, наполнителя и этикетки на единицу в рублях",
+      "score": 0
+    },
+    {
+      "id": "trip-split",
+      "inputs": [
+        20000,
+        3000,
+        500,
+        5
+      ],
+      "answer": 4700,
+      "description": "Расход на участника. Бензин, платные дороги и парковка на всю поездку в рублях, число участников (от 2 до 8, например 4)",
+      "score": 0
+    },
+    {
+      "id": "tile-packs",
+      "inputs": [
+        500,
+        20,
+        8
+      ],
+      "answer": 75,
+      "description": "Целые упаковки плитки. Площадь пола м², запас в процентах, площадь упаковки м²",
+      "score": 0
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea-74e79550ed462d48",
+      "title": "процентов",
+      "score": 13
+    },
+    {
+      "id": "idea-6eb92cd226795941",
+      "title": "самогонщика",
+      "score": 10
+    },
+    {
+      "id": "idea-b2c25ee4e266e5e6",
+      "title": "роста",
+      "score": 10
+    },
+    {
+      "id": "idea-0f9f3dc8abf65ba2",
+      "title": "оценок",
+      "score": 10
+    },
+    {
+      "id": "idea-7eb683ac0aa4005f",
+      "title": "рабочих дней",
+      "score": 9
+    },
+    {
+      "id": "idea-8d0352e0e17021a8",
+      "title": "сборок сталкрафт",
+      "score": 8
+    },
+    {
+      "id": "idea-f30bdea24f0454a2",
+      "title": "расхода топлива",
+      "score": 8
+    },
+    {
+      "id": "idea-07df844b9abdc87a",
+      "title": "озон",
+      "score": 8
+    },
+    {
+      "id": "idea-9eba65db1a452808",
+      "title": "срока годности",
+      "score": 7
+    },
+    {
+      "id": "idea-15793ef29fe3c4e9",
+      "title": "резисторов",
+      "score": 7
+    },
+    {
+      "id": "idea-20e25a60bdf0aa0d",
+      "title": "отпускных",
+      "score": 7
+    },
+    {
+      "id": "idea-f034907d281f5b44",
+      "title": "сборок",
+      "score": 6
+    },
+    {
+      "id": "idea-46d253180dd5faea",
+      "title": "разбавления спирта",
+      "score": 6
+    },
+    {
+      "id": "idea-3fc248b379319ddd",
+      "title": "оценок с весом",
+      "score": 6
+    },
+    {
+      "id": "idea-6549c2ebbaa07294",
+      "title": "сложного процента",
+      "score": 5
+    },
+    {
+      "id": "idea-b319de5b367dfd93",
+      "title": "растаможки авто",
+      "score": 5
+    },
+    {
+      "id": "idea-ed27a0608e739c79",
+      "title": "пени",
+      "score": 5
+    },
+    {
+      "id": "idea-105edb7b01f55b3a",
+      "title": "осаго без ввода данных",
+      "score": 5
+    },
+    {
+      "id": "idea-60ae661243f90f40",
+      "title": "рейда раст",
+      "score": 4
+    },
+    {
+      "id": "idea-f45d8144f1a790cb",
+      "title": "патента",
+      "score": 4
+    },
+    {
+      "id": "idea-e8e39c5a029bb23e",
+      "title": "отпуска",
+      "score": 4
+    },
+    {
+      "id": "idea-a7408b068ee7cca1",
+      "title": "среднего балла",
+      "score": 3
+    },
+    {
+      "id": "idea-fe6401b391e17aa8",
+      "title": "осаго",
+      "score": 3
+    },
+    {
+      "id": "idea-ccdff13f09091b6d",
+      "title": "сталкрафт",
+      "score": 2
+    }
+  ],
+  "stats": []
+}
