@@ -29,10 +29,10 @@ export function validate(items){
   ensure(['telegram','telegraph'].includes(i.kind))
   ensure(!dates.has(i.kind+i.day))
   dates.add(i.kind+i.day)
+  const week=i.kind+'-'+monday(i.day)
+  weeks.set(week,(weeks.get(week)||0)+1)
+  ensure(weeks.get(week)<=2,'weekly limit')
   if(i.kind==='telegram'){
-   const week=monday(i.day)
-   weeks.set(week,(weeks.get(week)||0)+1)
-   ensure(weeks.get(week)<=2,'weekly limit')
    if(i.native){ensure(['2026-12-20','2026-12-22'].includes(i.day));continue}
    ensure([2,4].includes(new Date(i.day).getUTCDay()))
    ensure(clean(i.text)&&i.text.length>=100&&i.text.length<2000)
@@ -77,6 +77,8 @@ async function identity(kind){
  if(kind==='telegraph'){
   const info=await service(kind,'getAccountInfo',{fields:['author_name','author_url']})
   ensure(info.author_url===channelUrl&&info.author_name==='Счётно')
+  const history=await service(kind,'getPageList',{limit:200})
+  ensure(Array.isArray(history.pages))
  }else{
   const me=await service(kind,'getMe')
   ensure(me.is_bot&&me.username==='schetno_sellers_pub_bot')
