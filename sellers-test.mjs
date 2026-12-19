@@ -3,6 +3,19 @@ import {createRequire} from 'node:module'
 import {tools} from './catalog.mjs'
 import {campaigns} from './sellers.mjs'
 import {readFileSync} from 'node:fs'
+const price=tools.find(t=>t[0]==='calc_marketplace_min_price')[7]
+assert.deepEqual(price(600,150,50,20,0,25),[1000,200,1066.67,66.67,266.6675])
+assert.equal(price(800,0,0,25,0,20)[3],-66.67)
+assert.equal(price(0,0,0,0,0,0)[3],0)
+assert.equal(price(1,0,0,0,0,99.999999)[2],100000000)
+for(const rate of [-1,100,101,Infinity,NaN])assert.equal(price(800,0,0,20,0,rate),null)
+for(const rate of [0,10,17.5,25,99]){
+ const cost=97123
+ const amount=Math.round(price(800,21.23,50,20,100,rate)[2]*100)
+ // Verify both coverage and minimality using integer basis points.
+ assert(amount*(10000-rate*100)>=cost*10000)
+ assert((amount-1)*(10000-rate*100)<cost*10000)
+}
 const discount=tools.find(t=>t[0]==='seller-discount')[7]
 const storage=tools.find(t=>t[0]==='seller-storage')[7]
 assert.deepEqual(storage(4000,100,20),[50,40,10])
@@ -80,6 +93,14 @@ try{
   assert.equal(url.searchParams.get('text'),campaigns[id]?.[2]??'Бесплатные калькуляторы для продавцов')
   for(const link of await links.all())assert.match(await link.getAttribute('rel'),/noreferrer/)
  }
+ await page.goto(base+'calc_marketplace_min_price.html')
+ const second=page.getByLabel('Комиссия для сравнения, %')
+ await second.fill('17,5')
+ await page.locator('#calcBtn').click()
+ assert.match(await page.locator('output').innerText(),/-30,30? ₽/)
+ await second.fill('100')
+ await page.locator('#calcBtn').click()
+ assert.equal(await page.locator('strong').count(),0)
  await page.goto(base+'seller-start.html');await fit()
  assert.equal(await page.locator('#low').innerText(),'1 из 2')
  await page.locator('#add').click()
