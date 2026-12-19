@@ -1,0 +1,42 @@
+name: Schetno publications
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 6 * * *'
+    - cron: '39,52 7 * * 2,4'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/schetno.yml'
+      - '.github/schetno/**'
+permissions:
+  contents: write
+concurrency:
+  group: schetno-publications
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'reshatshabanov0666-debug/tools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/schetno
+      - name: Verify queue
+        if: hashFiles('.github/schetno/publish.mjs') != ''
+        run: node .github/schetno/test.mjs
+      - name: Verify destinations and process approved items
+        if: hashFiles('.github/schetno/publish.mjs') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAPH_KEY: ${{ secrets.SCHETNO_TELEGRAPH }}
+          TELEGRAM_KEY: ${{ secrets.SCHETNO_TELEGRAM }}
+          ACTIVE: ${{ vars.SCHETNO_ACTIVE }}
+          HOLD: ${{ vars.SCHETNO_HOLD }}
+          MODE: ${{ github.event_name == 'schedule' && 'publish' || 'check' }}
+        run: node .github/schetno/publish.mjs
+      - name: Complete
+        run: echo "Schetno scheduler checked"
