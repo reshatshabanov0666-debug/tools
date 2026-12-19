@@ -14,12 +14,13 @@
       !location.pathname.startsWith('/tools/')) return
   const key = 'tools.optin.v2'
   const topic = ({
+    'seller-storage':'storage',
     'seller-discount':'discount','seller-ad-budget':'ads','calc_marketplace_min_price':'price',
     'calc_market_margin':'margin','orders-break-even':'orders','sellers':'hub'
   })[location.pathname.split('/').pop().split('.')[0]]
   function source() {
     const tag = new URLSearchParams(location.search).get('utm_source')?.toLowerCase()
-    if (['telegram','vk','dzen','search','share'].includes(tag)) return tag
+    if (['telegram','telegraph','vk','dzen','search','share'].includes(tag)) return tag
     try {
       const host=new URL(document.referrer).hostname
       if(host===location.hostname)return 'internal'
