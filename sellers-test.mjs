@@ -6,6 +6,9 @@ import {readFileSync} from 'node:fs'
 const discount=tools.find(t=>t[0]==='seller-discount')[7]
 const ads=tools.find(t=>t[0]==='seller-ad-budget')[7]
 assert.equal(discount(1500,800,20,20,200)[0],160)
+assert.equal(discount(1500,800,20,0,200)[0],400)
+assert.equal(discount(1500,800,20,10,200)[0],280)
+assert.equal(discount(1250,800,20,0,200)[0],200)
 assert.equal(discount(100,100,0,100,0)[3],0)
 assert.equal(discount(100,120,0,0,0)[3],-20)
 assert.equal(discount(100,0,100,0,0),null)
@@ -56,6 +59,20 @@ try{
   assert(sitemap.includes('/'+id+'.html'))
   assert.equal(await page.locator('a[href="'+id+'.html"]').count(),1)
   assert(readFileSync('usage.js','utf8').includes("'"+id+"':'"+topic+"'"))
+ }
+ for(const id of ['sellers',...Object.keys(campaigns)]){
+  await page.goto(base+id+'.html?private=NEVERSEND#sensitive')
+  if(id!=='sellers')await page.locator('form input').first().fill('987654321')
+  await fit()
+  const links=page.locator('.seller-links a')
+  assert.equal(await links.count(),2)
+  assert.equal(await links.first().getAttribute('href'),'https://t.me/schetno_sellers/4')
+  const url=new URL(await links.last().getAttribute('href'))
+  assert.equal(url.origin+url.pathname,'https://t.me/share/url')
+  assert.deepEqual([...url.searchParams.keys()],['url','text'])
+  assert.equal(url.searchParams.get('url'),base+id+'.html?utm_source=telegram&utm_campaign=sellers5_share')
+  assert.equal(url.searchParams.get('text'),campaigns[id]?.[2]??'Пять бесплатных калькуляторов для продавцов')
+  for(const link of await links.all())assert.match(await link.getAttribute('rel'),/noreferrer/)
  }
  await page.goto(base+'seller-start.html');await fit()
  assert.equal(await page.locator('#low').innerText(),'1 из 2')

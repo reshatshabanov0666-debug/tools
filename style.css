@@ -3,3 +3,6 @@
 .seller{margin:22px 0 36px;border-left:5px solid #58a979}.seller a,.collection{font-weight:650;text-decoration:underline;text-underline-offset:4px;color:#155645}.seller .download{display:inline-block;background:#143f36;color:white;padding:12px 18px;border-radius:12px;text-decoration:none}.seller .download:hover{background:#24604d}.note{font-size:14px;margin:12px 0 20px}footer{align-items:flex-start;flex-wrap:wrap}footer p{max-width:730px;font-size:13px}footer label{cursor:pointer}footer p label{display:block;margin-bottom:6px}
 
 .seller span[role=status]{overflow-wrap:anywhere}
+.seller-links{border-top:1px solid #c6dbd3;margin-top:24px;padding-top:6px}
+.share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.share-actions span:empty{display:none}
