@@ -1,0 +1,32 @@
+name: Schetno research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/schetno-research.yml'
+      - '.github/schetno/research*.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: schetno-research
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'reshatshabanov0666-debug/tools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/schetno
+      - name: Check filters and offline behavior
+        run: node .github/schetno/research-test.mjs
+      - name: Update public data for the catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/schetno/research.mjs
