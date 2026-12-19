@@ -8,6 +8,7 @@
 
 | Задача | Инструмент |
 | --- | --- |
+| Учесть возвраты и невыкупы в расходах на товар | [Возвраты продавца](https://reshatshabanov0666-debug.github.io/tools/seller-returns.html?utm_source=share&utm_campaign=github_readme) |
 | Учесть плату за склад в цене товара | [Хранение партии](https://reshatshabanov0666-debug.github.io/tools/seller-storage.html?utm_source=share&utm_campaign=github_readme) |
 | Проверить, сколько останется после акции | [Скидка продавца](https://reshatshabanov0666-debug.github.io/tools/seller-discount.html?utm_source=share&utm_campaign=github_readme) |
 | Установить цену с учётом комиссии | [Минимальная цена](https://reshatshabanov0666-debug.github.io/tools/calc_marketplace_min_price.html?utm_source=share&utm_campaign=github_readme) |

@@ -17,6 +17,12 @@ for(const rate of [0,10,17.5,25,99]){
  assert((amount-1)*(10000-rate*100)<cost*10000)
 }
 const discount=tools.find(t=>t[0]==='seller-discount')[7]
+const returns=tools.find(t=>t[0]==='seller-returns')[7]
+assert.deepEqual(returns(120,100,20,160),[30,80,80,2400,130,10400])
+assert.deepEqual(returns(80,50,0,100),[0,50,100,0,100,5000])
+assert.equal(returns(120,100,60,160)[5],-800)
+assert.equal(returns(12.5,11,10,100)[4],-25)
+for(const args of [[1,0,0,1],[1,20,20,1],[1,11,12,1],[1,1.5,1,1],[1,20,0.5,1],[1,3,-1,1],[-1,4,1,0]])assert.equal(returns(...args),null)
 const storage=tools.find(t=>t[0]==='seller-storage')[7]
 assert.deepEqual(storage(4000,100,20),[50,40,10])
 assert.deepEqual(storage(0,1,0),[0,0,0])
