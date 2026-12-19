@@ -56,5 +56,6 @@ for(const [id,target] of Object.entries(aliases)){
 }
 for(const id of hold)page(id,'Проверяем формулу','Расчёт временно недоступен.','<h1>Проверяем формулу</h1><p>Этот расчёт временно недоступен.</p>'+cards(tools.slice(0,2)),true)
 if(base)save('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['','sellers.html',...ids.map(id=>id+'.html')].map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>')
+if(base)save('sitemap-sellers.txt',['sellers',...Object.keys(campaigns)].map(id=>base+id+'.html').join('\n')+'\n')
 console.log(ids.length,'reference calculations passed')
 

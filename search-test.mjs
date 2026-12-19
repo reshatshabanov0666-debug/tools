@@ -2,9 +2,13 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {notify,prepare} from './notify-search.mjs'
 import {tools} from './catalog.mjs'
+import {campaigns} from './sellers.mjs'
 const files=['index.html','sellers.html',...tools.map(t=>t[0]+'.html')]
 const {payload,pages}=prepare(files)
 assert.equal(payload.urlList.length,files.length)
+const sellers=readFileSync('sitemap-sellers.txt','utf8').trim().split(/\r?\n/)
+assert.equal(new Set(sellers).size,1+Object.keys(campaigns).length)
+assert(sellers.every(url=>pages.has(url)&&pages.get(url).includes('class="seller-links"')))
 assert.equal(readFileSync('sitemap.xml','utf8').match(/<loc>/g).length,files.length)
 assert.match(readFileSync('index.html','utf8'),/google-site-verification/)
 for(const path of ['../token.txt','seller-start.html','https://example.org','index.html?x','calc_car_tax.html'])assert.throws(()=>prepare([path]))
