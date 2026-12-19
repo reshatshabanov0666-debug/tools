@@ -3,9 +3,9 @@
 <style>
 *{box-sizing:border-box}body{background:#f4f5ef;color:#123c33;font:16px/1.5 system-ui;margin:0 auto;padding:28px 3%;max-width:1650px}header,.actions,.options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #c2cdc3;padding-bottom:16px}header b{font-size:21px;letter-spacing:-1px}header em{padding:4px 9px;background:#cbf590;font:600 14px system-ui;border-radius:6px}h1{font-size:clamp(29px,3vw,49px);margin:28px 0 5px;line-height:1.14;letter-spacing:-.05em}p{max-width:88ch;color:#445e56;margin:8px 0 20px}section{background:#113e34;display:grid;grid-template-columns:1.5fr 1.5fr 1fr 1fr;gap:20px;padding:24px;border-radius:18px;color:#d1e6db}strong{display:block;color:white;font-size:clamp(21px,2vw,32px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}section div:first-child strong{color:#baf57b}button,.file,input,textarea{font:inherit;padding:10px 14px;border:1px solid #c0d1c8;border-radius:9px;background:white;color:#16473b}button,.file,summary{font-weight:600;cursor:pointer}button:disabled{opacity:.45}button:hover,.file:hover{background:#dbfabe}button#add{background:#1a5447;color:white}.actions,.options{justify-content:start;margin:21px 0}.options input{width:106px;margin-left:5px}.file{position:relative;overflow:hidden}.file input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%}.file:focus-within{outline:2px solid teal}details,.sheet{background:white;border:1px solid #d4ded5;border-radius:16px}details{padding:15px;margin-bottom:15px}textarea{width:100%;height:100px}.sheet{overflow:auto}table{border-collapse:collapse;min-width:1160px;width:100%;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:12px 6px;border-bottom:1px solid #dee8df}th{font-size:13px;background:#e1ebdf}td:first-child,th:first-child{text-align:left;padding-left:15px}td input{width:100%;min-width:74px;padding:9px 5px;text-align:right;color:#134c96;background:#f5f9ff}td:first-child input{text-align:left;min-width:112px}td:nth-child(n+8){font-weight:600;white-space:nowrap;min-width:103px}td:last-child{min-width:0}td button{padding:3px 9px}tr.bad{background:#fff1e4;color:#923915}#notice{font-weight:600}small{font-size:14px}
 @media(max-width:750px){section{grid-template-columns:1fr 1fr;font-size:14px;padding:17px;gap:14px}.options{font-size:14px}body{padding:15px 4%}header{font-size:13px}th:first-child,td:first-child{position:sticky;left:0;background:#ecf4ee}}
-@page{size:landscape;margin:10mm}@media print{body{padding:0;font-size:10pt;background:white}.sheet{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:4px!important;min-width:0!important;font-size:8pt}td input{min-width:0!important;padding:0;border:0;font-size:8pt}details,.actions,td:last-child,th:last-child,.intro{display:none}section,section strong,section div:first-child strong{background:white;color:black}section{border:1px solid #aaa;padding:12px}tr{break-inside:avoid}}
+.printValue{display:none}@page{size:landscape;margin:10mm}@media print{td input{display:none}.printValue{display:inline;overflow-wrap:anywhere}.sheet{border:none!important;border-radius:0!important}td{white-space:normal!important}table{table-layout:fixed}body{padding:0;font-size:10pt;background:white}.sheet{overflow:visible}table{min-width:0;font-size:8pt}th,td{padding:4px!important;min-width:0!important;font-size:8pt}td input{min-width:0!important;padding:0;border:0;font-size:8pt}details,.actions,td:last-child,th:last-child,.intro{display:none}section,section strong,section div:first-child strong{background:white;color:black}section{border:1px solid #aaa;padding:12px}tr{break-inside:avoid}}
 </style></head><body>
-<header><b>± Счётно <em>@VERSION</em></b><span>До 3 позиций · Работает без интернета</span></header>
+<header><b>± Счётно <em>Старт</em></b><span>До 3 позиций · Работает без интернета</span></header>
 <h1>Стоит ли участвовать в акции?</h1>
 <p class="intro">Подставьте свои цены вместо двух примеров. Меняйте скидку и смотрите, какие товары сохранят нужную прибыль. Данные остаются в браузере до закрытия страницы.</p>
 <div class="options"><label>Скидка продавца, % <input id="disc" value="10" inputmode="decimal"></label><label>Цель с продажи, ₽ <input id="goal" value="200" inputmode="decimal"></label></div>
@@ -69,6 +69,15 @@
  $('add').onclick=()=>{add();recalc()}
  $('body').oninput=$('disc').oninput=$('goal').oninput=recalc
  $('print').onclick=()=>window.print()
+ window.addEventListener('beforeprint',()=>{
+  for(const input of document.querySelectorAll('td input')){
+   const label=document.createElement('span')
+   label.className='printValue'
+   label.textContent=input.value
+   input.after(label)
+  }
+ })
+ window.addEventListener('afterprint',()=>document.querySelectorAll('.printValue').forEach(el=>el.remove()))
  if($('paste')){
   $('import').onclick=()=>{
    const batch=$('paste').value.trimEnd().split(/\r?\n/).map(r=>r.split('\t').map(x=>x.trim()))

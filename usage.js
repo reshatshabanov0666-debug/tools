@@ -1,4 +1,14 @@
 (() => {
+  const copy=document.querySelector('.copy-link')
+  if(copy)copy.onclick=async()=>{
+    const url=new URL(location.pathname,location.origin)
+    url.searchParams.set('utm_source','share')
+    url.searchParams.set('utm_campaign','sellers5')
+    try{
+      await navigator.clipboard.writeText(url.href)
+      copy.nextElementSibling.textContent='Скопировано без введённых данных'
+    }catch{copy.nextElementSibling.textContent=url.href}
+  }
   const box = document.getElementById('usage-opt-in')
   if (!box || location.hostname !== 'reshatshabanov0666-debug.github.io' ||
       !location.pathname.startsWith('/tools/')) return

@@ -30,7 +30,7 @@ for(const width of [360,1280]){
   assert(Math.abs(await number()-expected[0])<0.006,id)
   for(const bad of ['-1','Infinity',' ']){
    await input.fill(bad)
-   await page.locator('button').click()
+   await page.locator('#calcBtn').click()
    assert.equal(await page.locator('strong').count(),0,id)
   }
   await input.fill('12,5')
