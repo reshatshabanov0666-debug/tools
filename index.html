@@ -4,4 +4,4 @@ buttons.forEach((b,i)=>b.onclick=()=>{
  buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))
  document.querySelectorAll('[data-cat]').forEach(x=>x.hidden=i>0&&x.dataset.cat!==b.textContent)
 })
-</script></main><footer>Все вычисления выполняются в браузере. <a href="index.html">К каталогу</a></footer></body></html>
+</script></main><footer>Все вычисления выполняются в браузере. <a href="index.html">К каталогу</a><p><label><input id="usage-opt-in" type="checkbox" autocomplete="off" style="width:auto;min-height:0"> Разрешить подсчёт просмотров и расчётов через hits.sh</label><br>Сервис получит IP-адрес и тип события. Введённые числа не отправляются. Итоги общедоступны. Выбор сохраняется в этом браузере. Снимите флажок, чтобы отключить.</p><script src="usage.js"></script></footer></body></html>
