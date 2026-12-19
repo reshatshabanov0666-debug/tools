@@ -17,6 +17,19 @@ for(const rate of [0,10,17.5,25,99]){
  assert((amount-1)*(10000-rate*100)<cost*10000)
 }
 const discount=tools.find(t=>t[0]==='seller-discount')[7]
+const logistics=tools.find(t=>t[0]==='seller-logistics')[7]
+assert.deepEqual(logistics(90,60,80,60),[127.5,190,62.5,6250])
+assert.deepEqual(logistics(90,60,60,80),[190,127.5,-62.5,-6250])
+assert.deepEqual(logistics(0,40,100,100),[0,0,0,0])
+assert.deepEqual(logistics(80,0,100,50),[80,160,80,8000])
+for(const args of [[1,2,0,50],[1,2,50,0],[1,1,101,80],[1,1,80,101],[-1,0,80,60],[0,-1,80,60],[NaN,1,1,1],[1e9,1,0.000001,1]])assert.equal(logistics(...args),null)
+for(const n of [1,53,777,1000]){
+ const [first,second,diff,extra]=logistics(83.25,20.5,n/10,90)
+ const total=1000*83.25+(1000-n)*20.5
+ assert(Math.abs(first*n-total)<1e-6)
+ assert(Math.abs(extra-(second-first)*100)<1e-6)
+ assert(Math.abs(diff*100-extra)<1e-6)
+}
 const returns=tools.find(t=>t[0]==='seller-returns')[7]
 assert.deepEqual(returns(120,100,20,160),[30,80,80,2400,130,10400])
 assert.deepEqual(returns(80,50,0,100),[0,50,100,0,100,5000])
@@ -99,6 +112,14 @@ try{
   assert.equal(url.searchParams.get('text'),campaigns[id]?.[2]??'Бесплатные калькуляторы для продавцов')
   for(const link of await links.all())assert.match(await link.getAttribute('rel'),/noreferrer/)
  }
+ await page.goto(base+'seller-logistics.html')
+ const buyout=page.getByLabel('Выкуп для сравнения, %')
+ await buyout.fill('100')
+ await page.locator('#calcBtn').click()
+ assert.match(await page.locator('output').innerText(),/-37,5 ₽/)
+ await buyout.fill('0')
+ await page.locator('#calcBtn').click()
+ assert.equal(await page.locator('strong').count(),0)
  await page.goto(base+'calc_marketplace_min_price.html')
  const second=page.getByLabel('Комиссия для сравнения, %')
  await second.fill('17,5')

@@ -1,4 +1,5 @@
 https://reshatshabanov0666-debug.github.io/tools/sellers.html
+https://reshatshabanov0666-debug.github.io/tools/seller-logistics.html
 https://reshatshabanov0666-debug.github.io/tools/seller-returns.html
 https://reshatshabanov0666-debug.github.io/tools/seller-storage.html
 https://reshatshabanov0666-debug.github.io/tools/calc_marketplace_min_price.html

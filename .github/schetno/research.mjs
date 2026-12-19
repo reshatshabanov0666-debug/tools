@@ -8,7 +8,7 @@ const seeds=['калькулятор озон','как рассчитать це
  'как рассчитать логистику на','калькулятор вб','стоимость хранения на','как рассчитать рекламу на',
  'как рассчитать выкуп на','прибыль продавца на','стоимость возврата на','как рассчитать скидку на']
 const counters=['views','calculations',...['m5-price','m5-orders','m5-ads','m5-storage','m5-returns','m5-margin','m5-discount',
- 'src5-search','src5-telegram','src5-telegraph'].flatMap(x=>['open','calc','demo'].map(y=>x+'-'+y))]
+ 'm5-logistics','src5-search','src5-telegram','src5-telegraph'].flatMap(x=>['open','calc','demo'].map(y=>x+'-'+y))]
 export function candidate(raw,position){
  if(typeof raw!=='string')return
  const title=raw.toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').trim()
