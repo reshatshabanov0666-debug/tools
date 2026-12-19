@@ -1,5 +1,5 @@
 {
-  "main": "4e0570e4a315df66616f56fcf4aa451376ba2eef",
+  "main": "f7c0468a420d058e22a099d26fa0cfb8a3f2570f",
   "verified": [
     {
       "id": "paint-litres",
@@ -106,6 +106,21 @@
       "score": 18
     },
     {
+      "id": "idea-7629420ad2aa3e63",
+      "title": "алкоголя",
+      "score": 12
+    },
+    {
+      "id": "idea-4004cf5948d3add3",
+      "title": "яндекс",
+      "score": 10
+    },
+    {
+      "id": "idea-164d0a8ce42c88c8",
+      "title": "юани в рубли",
+      "score": 10
+    },
+    {
       "id": "idea-dc5c99c7200d38aa",
       "title": "циклов сна",
       "score": 10
@@ -124,6 +139,26 @@
       "id": "idea-0f9f3dc8abf65ba2",
       "title": "оценок",
       "score": 10
+    },
+    {
+      "id": "idea-518f42557f21fc99",
+      "title": "бацзы",
+      "score": 9
+    },
+    {
+      "id": "idea-a7c4ee82e2bd4831",
+      "title": "адопт ми",
+      "score": 9
+    },
+    {
+      "id": "idea-ddf006361b811e7c",
+      "title": "яндекс маркет",
+      "score": 9
+    },
+    {
+      "id": "idea-820e91b1b6824602",
+      "title": "юаней",
+      "score": 9
     },
     {
       "id": "idea-79bfb8e30f70eff9",
@@ -156,6 +191,21 @@
       "score": 9
     },
     {
+      "id": "idea-77d1aa2bcfc71f84",
+      "title": "алкоголя в крови",
+      "score": 8
+    },
+    {
+      "id": "idea-43b8f5eaeb638b24",
+      "title": "яндекс доставки",
+      "score": 8
+    },
+    {
+      "id": "idea-69524243c1dbef05",
+      "title": "юани в доллары",
+      "score": 8
+    },
+    {
       "id": "idea-efcbe37b4bef94b1",
       "title": "электроэнергии по счетчику",
       "score": 8
@@ -169,56 +219,6 @@
       "id": "idea-2afcf995b0c70548",
       "title": "цветовой маркировки резисторов",
       "score": 8
-    },
-    {
-      "id": "idea-613b5064e8b8f078",
-      "title": "химических реакций",
-      "score": 8
-    },
-    {
-      "id": "idea-b457a5d7cc30ea48",
-      "title": "успеваемости",
-      "score": 8
-    },
-    {
-      "id": "idea-3534658683eaa56c",
-      "title": "тенге рубль",
-      "score": 8
-    },
-    {
-      "id": "idea-9eba65db1a452808",
-      "title": "срока годности",
-      "score": 8
-    },
-    {
-      "id": "idea-7eb683ac0aa4005f",
-      "title": "рабочих дней",
-      "score": 8
-    },
-    {
-      "id": "idea-3d96c6eef1cd7c5d",
-      "title": "эквити",
-      "score": 7
-    },
-    {
-      "id": "idea-4962d085bd986cdf",
-      "title": "шин сравнение",
-      "score": 7
-    },
-    {
-      "id": "idea-e8d2d1c344f98d73",
-      "title": "часов и минут сложить",
-      "score": 7
-    },
-    {
-      "id": "idea-ce85bd49491fbd04",
-      "title": "цены за кг",
-      "score": 7
-    },
-    {
-      "id": "idea-c0b1fb9fbf6f992d",
-      "title": "хлебных единиц",
-      "score": 7
     }
   ],
   "marketplace": [
@@ -273,13 +273,13 @@
       "score": 23
     },
     {
-      "id": "mp-b41accc806b5760b",
-      "title": "калькулятор озон доставка",
+      "id": "mp-3fcb7bb599b2e75a",
+      "title": "калькулятор вб селлер",
       "score": 22
     },
     {
-      "id": "mp-885f021fb089b0a6",
-      "title": "калькулятор озон селлер",
+      "id": "mp-b41accc806b5760b",
+      "title": "калькулятор озон доставка",
       "score": 22
     }
   ],
