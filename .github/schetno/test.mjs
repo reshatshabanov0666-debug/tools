@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict'
+import {queue,validate,choose,render,deliver} from './publish.mjs'
+validate(queue)
+const at=(day,time='11:00:01')=>Date.parse('2026-12-'+day+'T'+time+'+03:00')
+const tg=choose('telegram',queue,at(24))
+const article=choose('telegraph',queue,at(20))
+for(const day of [20,22,23])assert.equal(choose('telegram',queue,at(day)),undefined)
+assert.equal(choose('telegram',queue,at(24,'11:01:00')),undefined)
+assert.equal(choose('telegram',queue,at(24,'10:40:00')),tg)
+assert.equal(tg.id,'commission')
+assert.equal(article.id,'storage')
+assert(render(tg).includes('utm_source=telegram'))
+assert(!render(tg).includes('lava.top'))
+assert(render(choose('telegram',queue,at(29))).includes('490 ₽'))
+assert.throws(()=>validate([...queue,{...tg,day:'2026-12-25',id:'over'}]))
+assert.throws(()=>validate([{...tg,text:tg.text+' https://example.org'}]))
+assert.throws(()=>validate([{...article,reviewed:false}]))
+assert.throws(()=>validate([{...tg,page:'../../token'}]))
+let calls=0,log,halt=false
+const io={
+ now:()=>at(24),paused:async()=>halt,gh:async()=>log,
+ put:async(key,data,sha)=>{assert.equal(sha,log?.sha);log={sha:'receipt',data}},
+ live:async()=>{},post:async()=>{calls++;throw Error('timeout')},confirm:async()=>{},
+ remoteArticle:async()=>null
+}
+halt=true
+await deliver(tg,io)
+assert.equal(log,undefined)
+halt=false
+await assert.rejects(deliver(tg,io),/timeout/)
+assert.equal(log.data.status,'pending')
+await assert.rejects(deliver(tg,io),/review/)
+assert.equal(calls,1)
+log=undefined
+io.post=async()=>{calls++;return {url:'mock'}}
+await deliver(tg,io)
+await deliver(tg,io)
+assert.equal(calls,2)
+io.now=()=>at(20)
+log={sha:'receipt',data:{status:'pending',id:article.id}}
+io.remoteArticle=async()=>({url:'mock'})
+await deliver(article,io)
+assert.equal(log.data.status,'published')
+assert.equal(calls,2)
+console.log('PASS delivery limits, native exclusions, timing, pause, recovery and deduplication')
