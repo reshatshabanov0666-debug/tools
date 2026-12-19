@@ -1,5 +1,5 @@
 {
-  "main": "06f91b86c623e9f9b4f3d9665957c7337d52e700",
+  "main": "afd3d0bffa9d029a1fbce056db6ff945e9f6393e",
   "verified": [
     {
       "id": "paint-litres",
@@ -11,16 +11,6 @@
       "answer": 6,
       "description": "Расход краски в литрах. Площадь м², число слоёв, покрытие м² на литр",
       "score": 55
-    },
-    {
-      "id": "discount-price",
-      "inputs": [
-        75000,
-        10
-      ],
-      "answer": 67500,
-      "description": "Цена после скидки в рублях. Цена, скидка в процентах",
-      "score": 48
     },
     {
       "id": "cylinder-litres",
