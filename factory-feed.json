@@ -1,5 +1,5 @@
 {
-  "main": "f226c4ba7e1741d7a0edcb30cae0c5bf4d97f212",
+  "main": "06f91b86c623e9f9b4f3d9665957c7337d52e700",
   "verified": [
     {
       "id": "paint-litres",
@@ -62,6 +62,18 @@
       "score": 6
     },
     {
+      "id": "duration-add",
+      "inputs": [
+        2,
+        20,
+        3,
+        30
+      ],
+      "answer": 350,
+      "description": "Сумма двух интервалов в минутах. Часы, минуты, часы, минуты",
+      "score": 6
+    },
+    {
       "id": "packaging-cost",
       "inputs": [
         1000,
@@ -99,21 +111,6 @@
   ],
   "ideas": [
     {
-      "id": "idea-74e79550ed462d48",
-      "title": "процентов",
-      "score": 13
-    },
-    {
-      "id": "idea-6eb92cd226795941",
-      "title": "самогонщика",
-      "score": 10
-    },
-    {
-      "id": "idea-b2c25ee4e266e5e6",
-      "title": "роста",
-      "score": 10
-    },
-    {
       "id": "idea-0f9f3dc8abf65ba2",
       "title": "оценок",
       "score": 10
@@ -122,21 +119,6 @@
       "id": "idea-7eb683ac0aa4005f",
       "title": "рабочих дней",
       "score": 9
-    },
-    {
-      "id": "idea-8d0352e0e17021a8",
-      "title": "сборок сталкрафт",
-      "score": 8
-    },
-    {
-      "id": "idea-f30bdea24f0454a2",
-      "title": "расхода топлива",
-      "score": 8
-    },
-    {
-      "id": "idea-07df844b9abdc87a",
-      "title": "озон",
-      "score": 8
     },
     {
       "id": "idea-9eba65db1a452808",
@@ -149,59 +131,9 @@
       "score": 7
     },
     {
-      "id": "idea-20e25a60bdf0aa0d",
-      "title": "отпускных",
-      "score": 7
-    },
-    {
-      "id": "idea-f034907d281f5b44",
-      "title": "сборок",
-      "score": 6
-    },
-    {
-      "id": "idea-46d253180dd5faea",
-      "title": "разбавления спирта",
-      "score": 6
-    },
-    {
       "id": "idea-3fc248b379319ddd",
       "title": "оценок с весом",
       "score": 6
-    },
-    {
-      "id": "idea-6549c2ebbaa07294",
-      "title": "сложного процента",
-      "score": 5
-    },
-    {
-      "id": "idea-b319de5b367dfd93",
-      "title": "растаможки авто",
-      "score": 5
-    },
-    {
-      "id": "idea-ed27a0608e739c79",
-      "title": "пени",
-      "score": 5
-    },
-    {
-      "id": "idea-105edb7b01f55b3a",
-      "title": "осаго без ввода данных",
-      "score": 5
-    },
-    {
-      "id": "idea-60ae661243f90f40",
-      "title": "рейда раст",
-      "score": 4
-    },
-    {
-      "id": "idea-f45d8144f1a790cb",
-      "title": "патента",
-      "score": 4
-    },
-    {
-      "id": "idea-e8e39c5a029bb23e",
-      "title": "отпуска",
-      "score": 4
     },
     {
       "id": "idea-a7408b068ee7cca1",
@@ -209,14 +141,19 @@
       "score": 3
     },
     {
-      "id": "idea-fe6401b391e17aa8",
-      "title": "осаго",
-      "score": 3
+      "id": "idea-e80bff2dc88c232d",
+      "title": "обоев",
+      "score": 2
     },
     {
-      "id": "idea-ccdff13f09091b6d",
-      "title": "сталкрафт",
-      "score": 2
+      "id": "idea-487de35ffd617271",
+      "title": "простой",
+      "score": 1
+    },
+    {
+      "id": "idea-eb7a4c5b6708f7b8",
+      "title": "процентов от числа",
+      "score": 1
     }
   ],
   "stats": []
