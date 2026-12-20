@@ -14,7 +14,7 @@
       !location.pathname.startsWith('/tools/')) return
   const key = 'tools.optin.v2'
   const topic = ({
-    'seller-logistics':'logistics',
+    'seller-logistics':'logistics','seller-fbo-fbs':'fbo-fbs',
     'seller-returns':'returns',
     'seller-storage':'storage',
     'seller-discount':'discount','seller-ad-budget':'ads','calc_marketplace_min_price':'price',

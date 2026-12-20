@@ -25,7 +25,8 @@ for(const width of [360,1280]){
   await go(id)
   await fits()
   if(width===360&&id==='calc_fuel')await page.screenshot({path:'work/mobile.png'})
-  const input=page.locator('input').first()
+  const field=id==='seller-fbo-fbs'?2:0
+  const input=page.locator('input').nth(field)
   const number=async()=>Number((await page.locator('strong').innerText()).split(' ')[0].replace(/[\u00a0\u202f]/g,'').replace(',','.'))
   assert(Math.abs(await number()-expected[0])<0.006,id)
   for(const bad of ['-1','Infinity',' ']){
@@ -35,7 +36,7 @@ for(const width of [360,1280]){
   }
   await input.fill('12,5')
   await input.press('Enter')
-  assert(Math.abs(await number()-fn(12.5,...inputs.slice(1))[0])<0.006,id)
+  assert(Math.abs(await number()-fn(...inputs.with(field,12.5))[0])<0.006,id)
  }
 }
 for(const [a,b] of Object.entries(aliases)){await go(a);await page.waitForURL('**/'+b+'.html',{timeout:2500})}
