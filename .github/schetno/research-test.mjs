@@ -17,5 +17,10 @@ assert.equal(data.ideas[0].score,25)
 assert.deepEqual(data.unavailable,['calculations'])
 assert.equal(data.totals.views,9)
 assert.equal(data.totals['src5-telegram-calc'],null)
+for(const name of ['browsers','browser-days','demo','m5-hub-open','m5-fbo-fbs-calc','src5-allmptools-demo','src5-dzen-open']){
+ assert(data.missing.includes(name))
+ assert.equal(data.totals[name],null)
+}
+assert(!data.missing.includes('calculations'))
 assert.equal((await collect(data.day,[data.ideas[0].id],get)).ideas.length,1)
 console.log('PASS search filters, counters, outages and deduplication')

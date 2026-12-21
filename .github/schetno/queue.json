@@ -124,6 +124,7 @@
   {
     "kind": "telegram",
     "id": "delivery-buyout",
+    "video": "delivery-90.mp4",
     "day": "2026-12-31",
     "reviewed": true,
     "page": "seller-logistics",

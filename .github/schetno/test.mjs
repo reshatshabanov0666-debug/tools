@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {queue,validate,choose,render,deliver} from './publish.mjs'
+import {queue,validate,choose,render,deliver,telegramPost} from './publish.mjs'
 validate(queue)
 const at=(day,time='11:00:01')=>Date.parse('2026-12-'+day+'T'+time+'+03:00')
 const tg=choose('telegram',queue,at(24))
@@ -8,6 +8,14 @@ for(const day of [20,22,23])assert.equal(choose('telegram',queue,at(day)),undefi
 assert.equal(choose('telegram',queue,at(24,'11:01:00')),undefined)
 assert.equal(choose('telegram',queue,at(24,'10:40:00')),tg)
 assert.equal(tg.id,'commission')
+const clip=choose('telegram',queue,at(31))
+const [method,video]=telegramPost(clip)
+assert.equal(method,'sendVideo')
+assert.equal(video.video,'https://reshatshabanov0666-debug.github.io/tools/delivery-90.mp4')
+assert.equal(video.allow_paid_broadcast,false)
+assert.equal(video.caption,render(clip))
+assert.equal(telegramPost(tg)[0],'sendMessage')
+assert.throws(()=>validate([{...clip,video:'foreign.mp4'}]))
 assert.equal(article.id,'storage')
 assert(render(tg).includes('utm_source=telegram'))
 assert(!render(tg).includes('lava.top'))

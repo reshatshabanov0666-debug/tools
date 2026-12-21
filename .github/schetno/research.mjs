@@ -7,8 +7,11 @@ const ref='factory-exchange'
 const seeds=['калькулятор озон','как рассчитать цену на','расходы продавца на','комиссия за продажу на',
  'как рассчитать логистику на','калькулятор вб','стоимость хранения на','как рассчитать рекламу на',
  'как рассчитать выкуп на','прибыль продавца на','стоимость возврата на','как рассчитать скидку на']
-const counters=['views','calculations',...['m5-price','m5-orders','m5-ads','m5-storage','m5-returns','m5-margin','m5-discount',
- 'm5-logistics','src5-search','src5-telegram','src5-telegraph'].flatMap(x=>['open','calc','demo'].map(y=>x+'-'+y))]
+const counters=['views','calculations','demo','browsers','browser-days',
+ ...['price','orders','ads','storage','returns','margin','discount','logistics','fbo-fbs','hub']
+ .flatMap(x=>(x==='hub'?['open','demo']:['open','calc','demo']).map(y=>'m5-'+x+'-'+y)),
+ ...['search','telegram','telegraph','vk','dzen','share','internal','other','allmptools','tgstat','telegramradar','youtube']
+ .flatMap(x=>['open','calc','demo'].map(y=>'src5-'+x+'-'+y))]
 export function candidate(raw,position){
  if(typeof raw!=='string')return
  const title=raw.toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').trim()
@@ -22,7 +25,7 @@ export function candidate(raw,position){
 }
 const options=()=>({signal:AbortSignal.timeout(8500),redirect:'error'})
 export async function collect(day,skip=[],get=fetch){
- const ideas=new Map(),totals={},unavailable=[]
+ const ideas=new Map(),totals={},unavailable=[],missing=[]
  let sources=0,failures=0
  const idx=Math.floor(Date.parse(day)/86400000)*4
  for(let n=0;n<4;n++){
@@ -45,7 +48,7 @@ export async function collect(day,skip=[],get=fetch){
    const key=work.shift()
    try{
     const r=await get('https://hits.sh/api/urns/reshatshabanov0666-debug.github.io/tools/'+key,options())
-    if(r.status===404){totals[key]=null;continue}
+    if(r.status===404){totals[key]=null;missing.push(key);continue}
     assert(r.ok)
     const {total}=await r.json()
     assert(Number.isSafeInteger(total)&&total>=0)
@@ -54,7 +57,7 @@ export async function collect(day,skip=[],get=fetch){
   }
  }
  await Promise.all([worker(),worker(),worker()])
- return {day,sources,failures,ideas:[...ideas.values()].sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,12),
+ return {day,sources,failures,missing:missing.sort(),ideas:[...ideas.values()].sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,12),
   totals:Object.fromEntries(counters.filter(k=>k in totals).map(k=>[k,totals[k]])),unavailable:unavailable.sort()}
 }
 async function github(path,body){
@@ -74,7 +77,7 @@ async function main(){
  const old=await github(path)
  const skip=(await github('decisions.json'))?.value?.map(x=>x.id)||[]
  const row=await collect(day,skip)
- console.log('signals',row.sources,row.ideas.length,Object.keys(row.totals).length,row.unavailable.length)
+ console.log('signals',row.sources,row.ideas.length,'measured',Object.values(row.totals).filter(Number.isInteger).length,'no record',row.missing.length,'failed',row.unavailable.length)
  assert(row.sources||Object.keys(row.totals).length)
  const rows=old?.value||[]
  const same=rows.find(x=>x.day===day)

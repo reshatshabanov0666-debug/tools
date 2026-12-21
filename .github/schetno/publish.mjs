@@ -23,6 +23,7 @@ export function validate(items){
  const clean=s=>typeof s==='string'&&!/(?:[a-zа-яё0-9_-]+\.)+[a-zа-яё]{2,}|[a-z]+:|www\.|@|[<>]|[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/iu.test(s)
  const ids=new Set(),texts=new Set(),dates=new Set(),weeks=new Map()
  for(const i of items){
+  if(i.video!==undefined)ensure(i.kind==='telegram'&&!i.native&&i.id==='delivery-buyout'&&i.video==='delivery-90.mp4'&&i.page==='seller-logistics'&&render(i).length<=1024)
   ensure(i.reviewed===true&&typeof i.id==='string'&&/^[a-z][a-z0-9-]{1,60}$/.test(i.id)&&!ids.has(i.id))
   ids.add(i.id)
   ensure(/^\d{4}-\d\d-\d\d$/.test(i.day)&&moscow(Date.parse(i.day))===i.day)
@@ -111,9 +112,15 @@ async function remoteArticle(i){
  const list=await service('telegraph','getPageList',{limit:200})
  return list.pages.find(x=>x.title===i.title)
 }
+export function telegramPost(i){
+ const common={chat_id:channel,allow_paid_broadcast:false}
+ if(!i.video)return ['sendMessage',{...common,text:render(i)}]
+ ensure(i.id==='delivery-buyout'&&i.video==='delivery-90.mp4'&&render(i).length<=1024)
+ return ['sendVideo',{...common,video:site+'delivery-90.mp4',caption:render(i),supports_streaming:true}]
+}
 async function post(i){
  if(i.kind==='telegram'){
-  const msg=await service(i.kind,'sendMessage',{chat_id:channel,text:render(i),allow_paid_broadcast:false})
+  const msg=await service(i.kind,...telegramPost(i))
   ensure(msg.chat.username===channel.slice(1)&&Number.isSafeInteger(msg.message_id))
   return {url:channelUrl+'/'+msg.message_id}
  }

@@ -105,7 +105,7 @@ try{
  await page.locator('#calcBtn').click()
  await page.reload()
  assert.equal(await box.isChecked(),false)
- assert.deepEqual(sent.map(a=>a[0]).sort(),['views','calculations','calculations','m5-discount-open','src5-telegram-open','m5-discount-calc','src5-telegram-calc','m5-discount-demo','src5-telegram-demo'].map(x=>x+'.svg').sort())
+ assert.deepEqual(sent.map(a=>a[0]).sort(),['views','browsers','browser-days','demo','calculations','calculations','m5-discount-open','src5-telegram-open','m5-discount-calc','src5-telegram-calc','m5-discount-demo','src5-telegram-demo'].map(x=>x+'.svg').sort())
  assert(sent.every(a=>!a[1]&&!a[2]&&!a[3]))
  await page.goto(base+'sellers.html');await fit()
  const sitemap=readFileSync('sitemap.xml','utf8')
