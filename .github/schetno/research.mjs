@@ -8,7 +8,7 @@ const seeds=['калькулятор озон','как рассчитать це
  'как рассчитать логистику на','калькулятор вб','стоимость хранения на','как рассчитать рекламу на',
  'как рассчитать выкуп на','прибыль продавца на','стоимость возврата на','как рассчитать скидку на']
 const counters=['views','calculations','demo','browsers','browser-days',
- ...['price','orders','ads','storage','returns','margin','discount','logistics','fbo-fbs','hub']
+ ...['price','orders','ads','storage','returns','margin','discount','logistics','fbo-fbs','settlement','hub']
  .flatMap(x=>(x==='hub'?['open','demo']:['open','calc','demo']).map(y=>'m5-'+x+'-'+y)),
  ...['search','telegram','telegraph','vk','dzen','share','internal','other','allmptools','tgstat','telegramradar','youtube']
  .flatMap(x=>['open','calc','demo'].map(y=>'src5-'+x+'-'+y))]
