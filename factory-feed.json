@@ -1,5 +1,5 @@
 {
-  "main": "cf8a05023fb1d471fcad4898b699ab009300d5c7",
+  "main": "e98ab255f449d436fb4b12c02f25c1b3e11b99fb",
   "verified": [
     {
       "id": "paint-litres",
@@ -116,9 +116,24 @@
       "score": 12
     },
     {
+      "id": "idea-25c8221ad28ba6bd",
+      "title": "времени",
+      "score": 11
+    },
+    {
       "id": "idea-7629420ad2aa3e63",
       "title": "алкоголя",
-      "score": 12
+      "score": 10
+    },
+    {
+      "id": "idea-a7c4ee82e2bd4831",
+      "title": "адопт ми",
+      "score": 10
+    },
+    {
+      "id": "idea-4004cf5948d3add3",
+      "title": "яндекс",
+      "score": 10
     },
     {
       "id": "idea-164d0a8ce42c88c8",
@@ -166,14 +181,24 @@
       "score": 10
     },
     {
-      "id": "idea-4004cf5948d3add3",
-      "title": "яндекс",
-      "score": 10
-    },
-    {
       "id": "idea-6390eb20368a1666",
       "title": "талантов вов форевер",
       "score": 10
+    },
+    {
+      "id": "idea-dd0bfec45d6e4c85",
+      "title": "валют",
+      "score": 9
+    },
+    {
+      "id": "idea-518f42557f21fc99",
+      "title": "бацзы",
+      "score": 9
+    },
+    {
+      "id": "idea-ddf006361b811e7c",
+      "title": "яндекс маркет",
+      "score": 9
     },
     {
       "id": "idea-820e91b1b6824602",
@@ -194,31 +219,6 @@
       "id": "idea-9f2cacddf7f1ce8f",
       "title": "часов и минут",
       "score": 9
-    },
-    {
-      "id": "idea-5dd895e3987b50c2",
-      "title": "характеристик днд",
-      "score": 9
-    },
-    {
-      "id": "idea-aaf662c23b1e8ad0",
-      "title": "функций",
-      "score": 9
-    },
-    {
-      "id": "idea-4185e95d0879dea9",
-      "title": "утильсбора",
-      "score": 9
-    },
-    {
-      "id": "idea-2fb698d8fa6155f1",
-      "title": "жима",
-      "score": 9
-    },
-    {
-      "id": "idea-fe5a0af53055a662",
-      "title": "дробей",
-      "score": 9
     }
   ],
   "marketplace": [
@@ -233,6 +233,11 @@
       "score": 26
     },
     {
+      "id": "mp-1b3e8e296a9f3a4c",
+      "title": "как рассчитать цену для продажи на озон",
+      "score": 25
+    },
+    {
       "id": "mp-23586564e66cf09f",
       "title": "как рассчитать прибыль на озон",
       "score": 25
@@ -240,7 +245,7 @@
     {
       "id": "mp-81214944486f23b7",
       "title": "как рассчитать цену для озон",
-      "score": 25
+      "score": 24
     },
     {
       "id": "mp-4e35e7ee465e92ad",
@@ -248,9 +253,9 @@
       "score": 24
     },
     {
-      "id": "mp-1b3e8e296a9f3a4c",
-      "title": "как рассчитать цену для продажи на озон",
-      "score": 24
+      "id": "mp-cf2c5e42f3adaef3",
+      "title": "как рассчитать цену для вб",
+      "score": 23
     },
     {
       "id": "mp-b54fd3d26fbc4884",
@@ -260,11 +265,6 @@
     {
       "id": "mp-6bd747c92d7cf77a",
       "title": "как рассчитать прибыль на вайлдберриз",
-      "score": 23
-    },
-    {
-      "id": "mp-cf2c5e42f3adaef3",
-      "title": "как рассчитать цену для вб",
       "score": 23
     },
     {
