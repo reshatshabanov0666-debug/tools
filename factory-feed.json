@@ -1,5 +1,5 @@
 {
-  "main": "b4d9f901494689b071d9efd2f66f670b16bd3d21",
+  "main": "cf8a05023fb1d471fcad4898b699ab009300d5c7",
   "verified": [
     {
       "id": "paint-litres",
@@ -42,6 +42,16 @@
       "score": 7
     },
     {
+      "id": "triangle-area",
+      "inputs": [
+        8,
+        6
+      ],
+      "answer": 24,
+      "description": "Площадь треугольника в см². Основание и высота к нему в см",
+      "score": 6
+    },
+    {
       "id": "duration-add",
       "inputs": [
         2,
@@ -51,16 +61,6 @@
       ],
       "answer": 350,
       "description": "Сумма двух интервалов в минутах. Часы, минуты, часы, минуты",
-      "score": 7
-    },
-    {
-      "id": "triangle-area",
-      "inputs": [
-        8,
-        6
-      ],
-      "answer": 24,
-      "description": "Площадь треугольника в см². Основание и высота к нему в см",
       "score": 6
     },
     {
@@ -121,6 +121,11 @@
       "score": 12
     },
     {
+      "id": "idea-164d0a8ce42c88c8",
+      "title": "юани в рубли",
+      "score": 10
+    },
+    {
       "id": "idea-dc5c99c7200d38aa",
       "title": "циклов сна",
       "score": 10
@@ -166,14 +171,29 @@
       "score": 10
     },
     {
-      "id": "idea-164d0a8ce42c88c8",
-      "title": "юани в рубли",
-      "score": 10
-    },
-    {
       "id": "idea-6390eb20368a1666",
       "title": "талантов вов форевер",
       "score": 10
+    },
+    {
+      "id": "idea-820e91b1b6824602",
+      "title": "юаней",
+      "score": 9
+    },
+    {
+      "id": "idea-79bfb8e30f70eff9",
+      "title": "энергия",
+      "score": 9
+    },
+    {
+      "id": "idea-3ff84bee875e1485",
+      "title": "шахмат",
+      "score": 9
+    },
+    {
+      "id": "idea-9f2cacddf7f1ce8f",
+      "title": "часов и минут",
+      "score": 9
     },
     {
       "id": "idea-5dd895e3987b50c2",
@@ -199,34 +219,9 @@
       "id": "idea-fe5a0af53055a662",
       "title": "дробей",
       "score": 9
-    },
-    {
-      "id": "idea-b51fc3cec9aa85d1",
-      "title": "госпошлины арбитражный суд",
-      "score": 9
-    },
-    {
-      "id": "idea-25c8221ad28ba6bd",
-      "title": "времени",
-      "score": 9
-    },
-    {
-      "id": "idea-dd0bfec45d6e4c85",
-      "title": "валют",
-      "score": 9
-    },
-    {
-      "id": "idea-3a02f49c33f932be",
-      "title": "евро гривна",
-      "score": 9
     }
   ],
   "marketplace": [
-    {
-      "id": "mp-386c517492cbac68",
-      "title": "расходы продавца на вб",
-      "score": 28
-    },
     {
       "id": "mp-f917e6773d106a35",
       "title": "расходы продавца на озон",
@@ -271,6 +266,11 @@
       "id": "mp-cf2c5e42f3adaef3",
       "title": "как рассчитать цену для вб",
       "score": 23
+    },
+    {
+      "id": "mp-3fcb7bb599b2e75a",
+      "title": "калькулятор вб селлер",
+      "score": 22
     },
     {
       "id": "mp-b41accc806b5760b",
