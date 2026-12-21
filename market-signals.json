@@ -34,6 +34,9 @@
       "m5-returns-calc",
       "m5-returns-demo",
       "m5-returns-open",
+      "m5-settlement-calc",
+      "m5-settlement-demo",
+      "m5-settlement-open",
       "m5-storage-calc",
       "m5-storage-demo",
       "m5-storage-open",
@@ -76,11 +79,6 @@
       "views"
     ],
     "ideas": [
-      {
-        "id": "mp-386c517492cbac68",
-        "title": "расходы продавца на вб",
-        "score": 28
-      },
       {
         "id": "mp-f917e6773d106a35",
         "title": "расходы продавца на озон",
@@ -165,6 +163,9 @@
       "m5-fbo-fbs-open": null,
       "m5-fbo-fbs-calc": null,
       "m5-fbo-fbs-demo": null,
+      "m5-settlement-open": null,
+      "m5-settlement-calc": null,
+      "m5-settlement-demo": null,
       "m5-hub-open": null,
       "m5-hub-demo": null,
       "src5-search-open": null,
