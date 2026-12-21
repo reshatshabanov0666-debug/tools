@@ -32,6 +32,14 @@ for(let n=1;n<=125;n++){
  assert.equal(diff,-3600+k*32+(n-k)*52)
  assert.equal(diff,b-a)
 }
+const settle=tools.find(t=>t[0]==='seller-settlement')[7]
+assert.deepEqual(settle(48000,0,31000,1800,4200,1000),[10000,7000,38000,0])
+assert.equal(settle(48000,0,31000,1800,0,1000)[0],14200)
+assert.deepEqual(settle(0,500,0,200,0,0),[-700,200,200,700])
+assert.deepEqual(settle(0,0,0,0,0,0),[0,0,0,0])
+assert.deepEqual(settle(0.3,0,0.1,0.2,0,0),[0,0.2,0.3,0])
+assert.equal(settle(1,1,0,0,0,0),null)
+for(const x of [-1,NaN,Infinity,1000000001])assert.equal(settle(1,0,0,0,0,x),null)
 const discount=tools.find(t=>t[0]==='seller-discount')[7]
 const logistics=tools.find(t=>t[0]==='seller-logistics')[7]
 assert.deepEqual(logistics(90,60,80,60),[127.5,190,62.5,6250])
@@ -128,6 +136,14 @@ try{
   assert.equal(url.searchParams.get('text'),campaigns[id]?.[2]??'Бесплатные калькуляторы для продавцов')
   for(const link of await links.all())assert.match(await link.getAttribute('rel'),/noreferrer/)
  }
+ await page.goto(base+'seller-settlement.html')
+ await page.getByLabel('Долг по отчёту без минуса, ₽').fill('500')
+ await page.locator('#calcBtn').click()
+ assert.equal(await page.locator('strong').count(),0)
+ await page.getByLabel('К выплате продавцу, ₽').fill('0')
+ await page.locator('#calcBtn').click()
+ assert.equal((await page.locator('strong').innerText()).replace(/\s/g,''),'-38500₽')
+ await fit()
  await page.goto(base+'seller-fbo-fbs.html')
  const paid=page.getByLabel('Выкуплено из них, шт.')
  await paid.fill('125')

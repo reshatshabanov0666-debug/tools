@@ -17,7 +17,7 @@
   box.closest('label')?.insertAdjacentText('afterend',
     ' Для оценки охвата при согласии здесь сохраняются отметка первого визита и день последнего. Идентификатор не создаётся.')
   const topic = ({
-    'seller-logistics':'logistics','seller-fbo-fbs':'fbo-fbs',
+    'seller-settlement':'settlement','seller-logistics':'logistics','seller-fbo-fbs':'fbo-fbs',
     'seller-returns':'returns',
     'seller-storage':'storage',
     'seller-discount':'discount','seller-ad-budget':'ads','calc_marketplace_min_price':'price',
