@@ -42,16 +42,6 @@
       "score": 7
     },
     {
-      "id": "triangle-area",
-      "inputs": [
-        8,
-        6
-      ],
-      "answer": 24,
-      "description": "Площадь треугольника в см². Основание и высота к нему в см",
-      "score": 6
-    },
-    {
       "id": "duration-add",
       "inputs": [
         2,
@@ -61,6 +51,16 @@
       ],
       "answer": 350,
       "description": "Сумма двух интервалов в минутах. Часы, минуты, часы, минуты",
+      "score": 7
+    },
+    {
+      "id": "triangle-area",
+      "inputs": [
+        8,
+        6
+      ],
+      "answer": 24,
+      "description": "Площадь треугольника в см². Основание и высота к нему в см",
       "score": 6
     },
     {
@@ -121,6 +121,16 @@
       "score": 12
     },
     {
+      "id": "idea-dc5c99c7200d38aa",
+      "title": "циклов сна",
+      "score": 10
+    },
+    {
+      "id": "idea-37cc645f97b0f53e",
+      "title": "уравнений",
+      "score": 10
+    },
+    {
       "id": "idea-0f9f3dc8abf65ba2",
       "title": "оценок",
       "score": 10
@@ -161,19 +171,24 @@
       "score": 10
     },
     {
-      "id": "idea-dc5c99c7200d38aa",
-      "title": "циклов сна",
-      "score": 10
-    },
-    {
-      "id": "idea-37cc645f97b0f53e",
-      "title": "уравнений",
-      "score": 10
-    },
-    {
       "id": "idea-6390eb20368a1666",
       "title": "талантов вов форевер",
       "score": 10
+    },
+    {
+      "id": "idea-5dd895e3987b50c2",
+      "title": "характеристик днд",
+      "score": 9
+    },
+    {
+      "id": "idea-aaf662c23b1e8ad0",
+      "title": "функций",
+      "score": 9
+    },
+    {
+      "id": "idea-4185e95d0879dea9",
+      "title": "утильсбора",
+      "score": 9
     },
     {
       "id": "idea-2fb698d8fa6155f1",
@@ -203,21 +218,6 @@
     {
       "id": "idea-3a02f49c33f932be",
       "title": "евро гривна",
-      "score": 9
-    },
-    {
-      "id": "idea-f9a37d1e2557f7fa",
-      "title": "годин",
-      "score": 9
-    },
-    {
-      "id": "idea-518f42557f21fc99",
-      "title": "бацзы",
-      "score": 9
-    },
-    {
-      "id": "idea-a7c4ee82e2bd4831",
-      "title": "адопт ми",
       "score": 9
     }
   ],
@@ -273,13 +273,13 @@
       "score": 23
     },
     {
-      "id": "mp-3fcb7bb599b2e75a",
-      "title": "калькулятор вб селлер",
+      "id": "mp-b41accc806b5760b",
+      "title": "калькулятор озон доставка",
       "score": 22
     },
     {
-      "id": "mp-b41accc806b5760b",
-      "title": "калькулятор озон доставка",
+      "id": "mp-885f021fb089b0a6",
+      "title": "калькулятор озон селлер",
       "score": 22
     }
   ],
