@@ -1,0 +1,18 @@
+--- a/usage.js
++++ b/usage.js
+@@ -26,5 +26,5 @@
+   function source() {
+     const tag = new URLSearchParams(location.search).get('utm_source')?.toLowerCase()
+-    if (['telegram','telegraph','vk','dzen','search','share','allmptools','tgstat','telegramradar','youtube'].includes(tag)) return tag
++    if (['telegram','telegraph','vk','dzen','search','share','allmptools','tgstat','telegramradar','youtube','pixbite'].includes(tag)) return tag
+     try {
+       const host=new URL(document.referrer).hostname
+--- a/.github/schetno/research.mjs
++++ b/.github/schetno/research.mjs
+@@ -11,5 +11,5 @@
+  ...['price','orders','ads','storage','returns','margin','discount','logistics','fbo-fbs','settlement','hub']
+  .flatMap(x=>(x==='hub'?['open','demo']:['open','calc','demo']).map(y=>'m5-'+x+'-'+y)),
+- ...['search','telegram','telegraph','vk','dzen','share','internal','other','allmptools','tgstat','telegramradar','youtube']
++ ...['search','telegram','telegraph','vk','dzen','share','internal','other','allmptools','tgstat','telegramradar','youtube','pixbite']
+  .flatMap(x=>['open','calc','demo'].map(y=>'src5-'+x+'-'+y))]
+ export function candidate(raw,position){
